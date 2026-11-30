@@ -12,6 +12,7 @@ type NavEntry = { href: string; label: string; icon: LucideIcon };
 const overview: NavEntry[] = [
   { href: "/professor", label: "Dashboard", icon: Gauge },
   { href: "/professor/atividades", label: "Atividades", icon: ClipboardList },
+  { href: "/professor/maker-quizzes", label: "Maker Quizzes", icon: Gamepad2 },
   { href: "/professor/aulas", label: "Histórico de aulas", icon: BookOpen },
   { href: "/professor/notificacoes", label: "Notificações", icon: Bell },
   { href: "/professor/brex-ai", label: "Brex AI", icon: Bot },

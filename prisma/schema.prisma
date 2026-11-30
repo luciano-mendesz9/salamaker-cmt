@@ -59,6 +59,7 @@ enum XpSource {
   EXTERNAL_CODE
   BATTLESHIP
   INVESTMENT_FEE
+  MAKER_QUIZ
 }
 
 enum AuditEvent {
@@ -439,6 +440,8 @@ model User {
   xp                           Int                                @default(0)
   devCoins                     Int                                @default(0)
   accessCode                   String                             @unique
+  makerQuizEntries             MakerQuizMember[]
+  authoredMakerQuizzes         MakerQuiz[]
   originSchoolClass            SchoolClass?
   status                       UserStatus                         @default(ACTIVE)
   role                         Role
@@ -955,9 +958,87 @@ model Lesson {
   behaviors        BehaviorRating[]
   cleanups         CleanupAssignment[]
   participants     LessonParticipant[]
+  makerQuizzes     MakerQuiz[]
   complaints      StudentComplaint[]
 
   @@index([status, openedAt])
+}
+
+model MakerQuiz {
+  id          String @id @default(uuid()) @db.Uuid
+  teacherId   String @db.Uuid
+  lessonId    String @db.Uuid
+  title       String
+  mode        String @default("FREE")
+  status      String @default("DRAFT")
+  code        String? @unique
+  currentIndex Int @default(-1)
+  phase       String @default("LOBBY")
+  questionStartedAt DateTime?
+  remainingMs Int?
+  createdAt   DateTime @default(now())
+  finishedAt  DateTime?
+  teacher     User @relation(fields: [teacherId], references: [id])
+  lesson      Lesson @relation(fields: [lessonId], references: [id])
+  questions   MakerQuizQuestion[]
+  teams       MakerQuizTeam[]
+  @@index([teacherId, createdAt])
+}
+
+model MakerQuizQuestion {
+  id String @id @default(uuid()) @db.Uuid
+  quizId String @db.Uuid
+  position Int
+  theme String
+  prompt String
+  type String
+  options Json
+  correctIndex Int
+  basePoints Int
+  speedPoints Int
+  durationSec Int
+  quiz MakerQuiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  answers MakerQuizAnswer[]
+  @@unique([quizId, position])
+}
+
+model MakerQuizTeam {
+  id String @id @default(uuid()) @db.Uuid
+  quizId String @db.Uuid
+  status String @default("PENDING")
+  points Int @default(0)
+  eliminatedAt Int?
+  createdAt DateTime @default(now())
+  quiz MakerQuiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  members MakerQuizMember[]
+  answers MakerQuizAnswer[]
+  @@index([quizId, status])
+}
+
+model MakerQuizMember {
+  id String @id @default(uuid()) @db.Uuid
+  teamId String @db.Uuid
+  quizId String @db.Uuid
+  studentId String @db.Uuid
+  nickname String
+  font String
+  character Int
+  team MakerQuizTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  student User @relation(fields: [studentId], references: [id])
+  @@unique([quizId, studentId])
+}
+
+model MakerQuizAnswer {
+  id String @id @default(uuid()) @db.Uuid
+  questionId String @db.Uuid
+  teamId String @db.Uuid
+  choice Int
+  receivedAt DateTime @default(now())
+  elapsedMs Int
+  earnedPoints Int
+  question MakerQuizQuestion @relation(fields: [questionId], references: [id])
+  team MakerQuizTeam @relation(fields: [teamId], references: [id])
+  @@unique([questionId, teamId])
 }
 
 model LessonParticipant {
