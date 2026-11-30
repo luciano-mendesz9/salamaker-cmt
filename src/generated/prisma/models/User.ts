@@ -328,6 +328,8 @@ export type UserWhereInput = {
   deactivatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberListRelationFilter
+  authoredMakerQuizzes?: Prisma.MakerQuizListRelationFilter
   lessons?: Prisma.LessonListRelationFilter
   attendances?: Prisma.AttendanceListRelationFilter
   xpEntries?: Prisma.XpEntryListRelationFilter
@@ -426,6 +428,8 @@ export type UserOrderByWithRelationInput = {
   deactivatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  makerQuizEntries?: Prisma.MakerQuizMemberOrderByRelationAggregateInput
+  authoredMakerQuizzes?: Prisma.MakerQuizOrderByRelationAggregateInput
   lessons?: Prisma.LessonOrderByRelationAggregateInput
   attendances?: Prisma.AttendanceOrderByRelationAggregateInput
   xpEntries?: Prisma.XpEntryOrderByRelationAggregateInput
@@ -527,6 +531,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   deactivatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberListRelationFilter
+  authoredMakerQuizzes?: Prisma.MakerQuizListRelationFilter
   lessons?: Prisma.LessonListRelationFilter
   attendances?: Prisma.AttendanceListRelationFilter
   xpEntries?: Prisma.XpEntryListRelationFilter
@@ -675,6 +681,8 @@ export type UserCreateInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -773,6 +781,8 @@ export type UserUncheckedCreateInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -871,6 +881,8 @@ export type UserUpdateInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -969,6 +981,8 @@ export type UserUncheckedUpdateInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -1590,6 +1604,34 @@ export type UserUpdateOneRequiredWithoutLessonsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutLessonsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLessonsInput, Prisma.UserUpdateWithoutLessonsInput>, Prisma.UserUncheckedUpdateWithoutLessonsInput>
+}
+
+export type UserCreateNestedOneWithoutAuthoredMakerQuizzesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuthoredMakerQuizzesInput, Prisma.UserUncheckedCreateWithoutAuthoredMakerQuizzesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthoredMakerQuizzesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAuthoredMakerQuizzesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuthoredMakerQuizzesInput, Prisma.UserUncheckedCreateWithoutAuthoredMakerQuizzesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthoredMakerQuizzesInput
+  upsert?: Prisma.UserUpsertWithoutAuthoredMakerQuizzesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuthoredMakerQuizzesInput, Prisma.UserUpdateWithoutAuthoredMakerQuizzesInput>, Prisma.UserUncheckedUpdateWithoutAuthoredMakerQuizzesInput>
+}
+
+export type UserCreateNestedOneWithoutMakerQuizEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMakerQuizEntriesInput, Prisma.UserUncheckedCreateWithoutMakerQuizEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMakerQuizEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMakerQuizEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMakerQuizEntriesInput, Prisma.UserUncheckedCreateWithoutMakerQuizEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMakerQuizEntriesInput
+  upsert?: Prisma.UserUpsertWithoutMakerQuizEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMakerQuizEntriesInput, Prisma.UserUpdateWithoutMakerQuizEntriesInput>, Prisma.UserUncheckedUpdateWithoutMakerQuizEntriesInput>
 }
 
 export type UserCreateNestedOneWithoutLessonParticipationsInput = {
@@ -2369,6 +2411,8 @@ export type UserCreateWithoutProfileAvatarPurchasesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -2466,6 +2510,8 @@ export type UserUncheckedCreateWithoutProfileAvatarPurchasesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -2579,6 +2625,8 @@ export type UserUpdateWithoutProfileAvatarPurchasesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -2676,6 +2724,8 @@ export type UserUncheckedUpdateWithoutProfileAvatarPurchasesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -2773,6 +2823,8 @@ export type UserCreateWithoutStudentThemePurchasesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -2870,6 +2922,8 @@ export type UserUncheckedCreateWithoutStudentThemePurchasesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -2983,6 +3037,8 @@ export type UserUpdateWithoutStudentThemePurchasesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -3080,6 +3136,8 @@ export type UserUncheckedUpdateWithoutStudentThemePurchasesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -3177,6 +3235,8 @@ export type UserCreateWithoutDevCoinEntriesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -3274,6 +3334,8 @@ export type UserUncheckedCreateWithoutDevCoinEntriesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -3376,6 +3438,8 @@ export type UserCreateWithoutAuthoredDevCoinEntriesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -3473,6 +3537,8 @@ export type UserUncheckedCreateWithoutAuthoredDevCoinEntriesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -3586,6 +3652,8 @@ export type UserUpdateWithoutDevCoinEntriesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -3683,6 +3751,8 @@ export type UserUncheckedUpdateWithoutDevCoinEntriesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -3791,6 +3861,8 @@ export type UserUpdateWithoutAuthoredDevCoinEntriesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -3888,6 +3960,8 @@ export type UserUncheckedUpdateWithoutAuthoredDevCoinEntriesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -3985,6 +4059,8 @@ export type UserCreateWithoutDevCoinTransfersSentInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -4082,6 +4158,8 @@ export type UserUncheckedCreateWithoutDevCoinTransfersSentInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -4184,6 +4262,8 @@ export type UserCreateWithoutDevCoinTransfersReceivedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -4281,6 +4361,8 @@ export type UserUncheckedCreateWithoutDevCoinTransfersReceivedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -4394,6 +4476,8 @@ export type UserUpdateWithoutDevCoinTransfersSentInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -4491,6 +4575,8 @@ export type UserUncheckedUpdateWithoutDevCoinTransfersSentInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -4599,6 +4685,8 @@ export type UserUpdateWithoutDevCoinTransfersReceivedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -4696,6 +4784,8 @@ export type UserUncheckedUpdateWithoutDevCoinTransfersReceivedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -4793,6 +4883,8 @@ export type UserCreateWithoutStickerCopiesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -4890,6 +4982,8 @@ export type UserUncheckedCreateWithoutStickerCopiesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -5003,6 +5097,8 @@ export type UserUpdateWithoutStickerCopiesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -5100,6 +5196,8 @@ export type UserUncheckedUpdateWithoutStickerCopiesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -5197,6 +5295,8 @@ export type UserCreateWithoutStickerPackPurchasesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -5294,6 +5394,8 @@ export type UserUncheckedCreateWithoutStickerPackPurchasesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -5407,6 +5509,8 @@ export type UserUpdateWithoutStickerPackPurchasesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -5504,6 +5608,8 @@ export type UserUncheckedUpdateWithoutStickerPackPurchasesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -5601,6 +5707,8 @@ export type UserCreateWithoutStickerListingsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -5698,6 +5806,8 @@ export type UserUncheckedCreateWithoutStickerListingsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -5800,6 +5910,8 @@ export type UserCreateWithoutStickerPurchasesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -5897,6 +6009,8 @@ export type UserUncheckedCreateWithoutStickerPurchasesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -6010,6 +6124,8 @@ export type UserUpdateWithoutStickerListingsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -6107,6 +6223,8 @@ export type UserUncheckedUpdateWithoutStickerListingsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -6215,6 +6333,8 @@ export type UserUpdateWithoutStickerPurchasesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -6312,6 +6432,8 @@ export type UserUncheckedUpdateWithoutStickerPurchasesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -6409,6 +6531,8 @@ export type UserCreateWithoutStickerTradesSoldInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -6506,6 +6630,8 @@ export type UserUncheckedCreateWithoutStickerTradesSoldInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -6608,6 +6734,8 @@ export type UserCreateWithoutStickerTradesBoughtInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -6705,6 +6833,8 @@ export type UserUncheckedCreateWithoutStickerTradesBoughtInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -6818,6 +6948,8 @@ export type UserUpdateWithoutStickerTradesSoldInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -6915,6 +7047,8 @@ export type UserUncheckedUpdateWithoutStickerTradesSoldInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -7023,6 +7157,8 @@ export type UserUpdateWithoutStickerTradesBoughtInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -7120,6 +7256,8 @@ export type UserUncheckedUpdateWithoutStickerTradesBoughtInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -7217,6 +7355,8 @@ export type UserCreateWithoutStickerDonationsSentInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -7314,6 +7454,8 @@ export type UserUncheckedCreateWithoutStickerDonationsSentInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -7416,6 +7558,8 @@ export type UserCreateWithoutStickerDonationsReceivedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -7513,6 +7657,8 @@ export type UserUncheckedCreateWithoutStickerDonationsReceivedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -7626,6 +7772,8 @@ export type UserUpdateWithoutStickerDonationsSentInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -7723,6 +7871,8 @@ export type UserUncheckedUpdateWithoutStickerDonationsSentInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -7831,6 +7981,8 @@ export type UserUpdateWithoutStickerDonationsReceivedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -7928,6 +8080,8 @@ export type UserUncheckedUpdateWithoutStickerDonationsReceivedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -8025,6 +8179,8 @@ export type UserCreateWithoutCollectionPurchaseRequestsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -8122,6 +8278,8 @@ export type UserUncheckedCreateWithoutCollectionPurchaseRequestsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -8235,6 +8393,8 @@ export type UserUpdateWithoutCollectionPurchaseRequestsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -8332,6 +8492,8 @@ export type UserUncheckedUpdateWithoutCollectionPurchaseRequestsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -8429,6 +8591,8 @@ export type UserCreateWithoutCollectionOffersInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -8526,6 +8690,8 @@ export type UserUncheckedCreateWithoutCollectionOffersInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -8639,6 +8805,8 @@ export type UserUpdateWithoutCollectionOffersInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -8736,6 +8904,8 @@ export type UserUncheckedUpdateWithoutCollectionOffersInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -8833,6 +9003,8 @@ export type UserCreateWithoutCollectionPurchasesAsTeacherInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -8930,6 +9102,8 @@ export type UserUncheckedCreateWithoutCollectionPurchasesAsTeacherInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -9032,6 +9206,8 @@ export type UserCreateWithoutCollectionPurchasesAsStudentInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -9129,6 +9305,8 @@ export type UserUncheckedCreateWithoutCollectionPurchasesAsStudentInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -9242,6 +9420,8 @@ export type UserUpdateWithoutCollectionPurchasesAsTeacherInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -9339,6 +9519,8 @@ export type UserUncheckedUpdateWithoutCollectionPurchasesAsTeacherInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -9447,6 +9629,8 @@ export type UserUpdateWithoutCollectionPurchasesAsStudentInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -9544,6 +9728,8 @@ export type UserUncheckedUpdateWithoutCollectionPurchasesAsStudentInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -9641,6 +9827,8 @@ export type UserCreateWithoutPatentProgressInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -9738,6 +9926,8 @@ export type UserUncheckedCreateWithoutPatentProgressInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -9851,6 +10041,8 @@ export type UserUpdateWithoutPatentProgressInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -9948,6 +10140,8 @@ export type UserUncheckedUpdateWithoutPatentProgressInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -10045,6 +10239,8 @@ export type UserCreateWithoutPatentRewardClaimsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -10142,6 +10338,8 @@ export type UserUncheckedCreateWithoutPatentRewardClaimsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -10255,6 +10453,8 @@ export type UserUpdateWithoutPatentRewardClaimsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -10352,6 +10552,8 @@ export type UserUncheckedUpdateWithoutPatentRewardClaimsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -10449,6 +10651,8 @@ export type UserCreateWithoutTreasuryEntriesAuthoredInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -10546,6 +10750,8 @@ export type UserUncheckedCreateWithoutTreasuryEntriesAuthoredInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -10659,6 +10865,8 @@ export type UserUpdateWithoutTreasuryEntriesAuthoredInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -10756,6 +10964,8 @@ export type UserUncheckedUpdateWithoutTreasuryEntriesAuthoredInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -10853,6 +11063,8 @@ export type UserCreateWithoutInvestmentPositionsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -10950,6 +11162,8 @@ export type UserUncheckedCreateWithoutInvestmentPositionsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -11063,6 +11277,8 @@ export type UserUpdateWithoutInvestmentPositionsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -11160,6 +11376,8 @@ export type UserUncheckedUpdateWithoutInvestmentPositionsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -11257,6 +11475,8 @@ export type UserCreateWithoutInvestmentTransactionsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -11354,6 +11574,8 @@ export type UserUncheckedCreateWithoutInvestmentTransactionsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -11467,6 +11689,8 @@ export type UserUpdateWithoutInvestmentTransactionsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -11564,6 +11788,8 @@ export type UserUncheckedUpdateWithoutInvestmentTransactionsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -11661,6 +11887,8 @@ export type UserCreateWithoutInvestmentReserveEntriesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -11758,6 +11986,8 @@ export type UserUncheckedCreateWithoutInvestmentReserveEntriesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -11871,6 +12101,8 @@ export type UserUpdateWithoutInvestmentReserveEntriesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -11968,6 +12200,8 @@ export type UserUncheckedUpdateWithoutInvestmentReserveEntriesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -12065,6 +12299,8 @@ export type UserCreateWithoutLessonsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
   authoredXp?: Prisma.XpEntryCreateNestedManyWithoutAuthorInput
@@ -12162,6 +12398,8 @@ export type UserUncheckedCreateWithoutLessonsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
   authoredXp?: Prisma.XpEntryUncheckedCreateNestedManyWithoutAuthorInput
@@ -12275,6 +12513,8 @@ export type UserUpdateWithoutLessonsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
   authoredXp?: Prisma.XpEntryUpdateManyWithoutAuthorNestedInput
@@ -12372,6 +12612,832 @@ export type UserUncheckedUpdateWithoutLessonsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
+  xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
+  authoredXp?: Prisma.XpEntryUncheckedUpdateManyWithoutAuthorNestedInput
+  behaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutStudentNestedInput
+  ratedBehaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutTeacherNestedInput
+  cleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutStudentNestedInput
+  confirmedCleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  auditActions?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditLogUncheckedUpdateManyWithoutTargetNestedInput
+  authoredActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAuthorNestedInput
+  activityRecipients?: Prisma.ActivityRecipientUncheckedUpdateManyWithoutStudentNestedInput
+  activitySubmissions?: Prisma.ActivitySubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  activityAnswers?: Prisma.ActivityAnswerUncheckedUpdateManyWithoutStudentNestedInput
+  activityTeamMemberships?: Prisma.ActivityTeamMemberUncheckedUpdateManyWithoutStudentNestedInput
+  activityAwards?: Prisma.ActivityAwardUncheckedUpdateManyWithoutStudentNestedInput
+  lessonParticipations?: Prisma.LessonParticipantUncheckedUpdateManyWithoutStudentNestedInput
+  authoredNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutAuthorNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutStudentNestedInput
+  profileAvatarPurchases?: Prisma.ProfileAvatarPurchaseUncheckedUpdateManyWithoutStudentNestedInput
+  studentThemePurchases?: Prisma.StudentThemePurchaseUncheckedUpdateManyWithoutStudentNestedInput
+  devCoinEntries?: Prisma.DevCoinEntryUncheckedUpdateManyWithoutStudentNestedInput
+  authoredDevCoinEntries?: Prisma.DevCoinEntryUncheckedUpdateManyWithoutAuthorNestedInput
+  stickerCopies?: Prisma.StickerCopyUncheckedUpdateManyWithoutOwnerNestedInput
+  stickerPackPurchases?: Prisma.StickerPackPurchaseUncheckedUpdateManyWithoutStudentNestedInput
+  stickerListings?: Prisma.StickerListingUncheckedUpdateManyWithoutSellerNestedInput
+  stickerPurchases?: Prisma.StickerListingUncheckedUpdateManyWithoutBuyerNestedInput
+  stickerTradesSold?: Prisma.StickerTradeUncheckedUpdateManyWithoutSellerNestedInput
+  stickerTradesBought?: Prisma.StickerTradeUncheckedUpdateManyWithoutBuyerNestedInput
+  stickerDonationsSent?: Prisma.StickerDonationUncheckedUpdateManyWithoutSenderNestedInput
+  stickerDonationsReceived?: Prisma.StickerDonationUncheckedUpdateManyWithoutRecipientNestedInput
+  collectionPurchaseRequests?: Prisma.TeacherCollectionPurchaseRequestUncheckedUpdateManyWithoutTeacherNestedInput
+  collectionOffers?: Prisma.TeacherCollectionOfferUncheckedUpdateManyWithoutStudentNestedInput
+  collectionPurchasesAsTeacher?: Prisma.TeacherCollectionPurchaseUncheckedUpdateManyWithoutTeacherNestedInput
+  collectionPurchasesAsStudent?: Prisma.TeacherCollectionPurchaseUncheckedUpdateManyWithoutStudentNestedInput
+  patentProgress?: Prisma.StudentPatentProgressUncheckedUpdateOneWithoutStudentNestedInput
+  patentRewardClaims?: Prisma.PatentRewardClaimUncheckedUpdateManyWithoutStudentNestedInput
+  treasuryEntriesAuthored?: Prisma.DevCoinTreasuryEntryUncheckedUpdateManyWithoutAuthorNestedInput
+  devCoinTransfersSent?: Prisma.DevCoinTransferUncheckedUpdateManyWithoutSenderNestedInput
+  devCoinTransfersReceived?: Prisma.DevCoinTransferUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedPongRooms?: Prisma.PongRoomUncheckedUpdateManyWithoutOwnerNestedInput
+  wonPongRooms?: Prisma.PongRoomUncheckedUpdateManyWithoutWinnerNestedInput
+  lostPongRooms?: Prisma.PongRoomUncheckedUpdateManyWithoutLoserNestedInput
+  pongPlayers?: Prisma.PongPlayerUncheckedUpdateManyWithoutStudentNestedInput
+  pongJoinRequests?: Prisma.PongJoinRequestUncheckedUpdateManyWithoutStudentNestedInput
+  pongPoints?: Prisma.PongPointUncheckedUpdateManyWithoutScorerNestedInput
+  ownedTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedUpdateManyWithoutOwnerNestedInput
+  guestTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedUpdateManyWithoutGuestNestedInput
+  wonTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedUpdateManyWithoutWinnerNestedInput
+  wonTicTacToeRounds?: Prisma.TicTacToeRoundUncheckedUpdateManyWithoutWinnerNestedInput
+  ticTacToeSoloGames?: Prisma.TicTacToeSoloGameUncheckedUpdateManyWithoutStudentNestedInput
+  sudokuGames?: Prisma.SudokuGameUncheckedUpdateManyWithoutStudentNestedInput
+  ownedLudoRooms?: Prisma.LudoRoomUncheckedUpdateManyWithoutOwnerNestedInput
+  ludoPlayers?: Prisma.LudoPlayerUncheckedUpdateManyWithoutStudentNestedInput
+  sentLudoInvitations?: Prisma.LudoInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedLudoInvitations?: Prisma.LudoInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  ludoBlocksCreated?: Prisma.LudoInvitationBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  ludoBlocksReceived?: Prisma.LudoInvitationBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  createdXpGrantCodes?: Prisma.XpGrantCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  xpGrantRedemptions?: Prisma.XpGrantRedemptionUncheckedUpdateManyWithoutStudentNestedInput
+  ownedBattleshipRooms?: Prisma.BattleshipRoomUncheckedUpdateManyWithoutOwnerNestedInput
+  guestBattleshipRooms?: Prisma.BattleshipRoomUncheckedUpdateManyWithoutGuestNestedInput
+  battleshipTurns?: Prisma.BattleshipRoomUncheckedUpdateManyWithoutCurrentTurnNestedInput
+  wonBattleshipRooms?: Prisma.BattleshipRoomUncheckedUpdateManyWithoutWinnerNestedInput
+  lostBattleshipRooms?: Prisma.BattleshipRoomUncheckedUpdateManyWithoutLoserNestedInput
+  battleshipBoards?: Prisma.BattleshipBoardUncheckedUpdateManyWithoutStudentNestedInput
+  battleshipShotsFired?: Prisma.BattleshipShotUncheckedUpdateManyWithoutAttackerNestedInput
+  battleshipShotsReceived?: Prisma.BattleshipShotUncheckedUpdateManyWithoutDefenderNestedInput
+  investmentPositions?: Prisma.InvestmentPositionUncheckedUpdateManyWithoutStudentNestedInput
+  investmentTransactions?: Prisma.InvestmentTransactionUncheckedUpdateManyWithoutStudentNestedInput
+  investmentReserveEntries?: Prisma.InvestmentReserveEntryUncheckedUpdateManyWithoutAuthorNestedInput
+  complaintsFiled?: Prisma.StudentComplaintUncheckedUpdateManyWithoutReporterNestedInput
+  complaintsReceived?: Prisma.StudentComplaintUncheckedUpdateManyWithoutTargetNestedInput
+  complaintsRevoked?: Prisma.StudentComplaintUncheckedUpdateManyWithoutRevokedByNestedInput
+  brexChats?: Prisma.BrexChatUncheckedUpdateManyWithoutStudentNestedInput
+  brexRuns?: Prisma.BrexRunUncheckedUpdateManyWithoutStudentNestedInput
+  brexTokenAccounts?: Prisma.BrexTokenAccountUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserCreateWithoutAuthoredMakerQuizzesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  passwordHash: string
+  xp?: number
+  devCoins?: number
+  accessCode: string
+  originSchoolClass?: $Enums.SchoolClass | null
+  status?: $Enums.UserStatus
+  role: $Enums.Role
+  profileAvatar?: string
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
+  xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
+  authoredXp?: Prisma.XpEntryCreateNestedManyWithoutAuthorInput
+  behaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutStudentInput
+  ratedBehaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutTeacherInput
+  cleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutStudentInput
+  confirmedCleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutTeacherInput
+  auditActions?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditLogCreateNestedManyWithoutTargetInput
+  authoredActivities?: Prisma.ActivityCreateNestedManyWithoutAuthorInput
+  activityRecipients?: Prisma.ActivityRecipientCreateNestedManyWithoutStudentInput
+  activitySubmissions?: Prisma.ActivitySubmissionCreateNestedManyWithoutStudentInput
+  activityAnswers?: Prisma.ActivityAnswerCreateNestedManyWithoutStudentInput
+  activityTeamMemberships?: Prisma.ActivityTeamMemberCreateNestedManyWithoutStudentInput
+  activityAwards?: Prisma.ActivityAwardCreateNestedManyWithoutStudentInput
+  lessonParticipations?: Prisma.LessonParticipantCreateNestedManyWithoutStudentInput
+  authoredNotifications?: Prisma.NotificationCreateNestedManyWithoutAuthorInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutStudentInput
+  profileAvatarPurchases?: Prisma.ProfileAvatarPurchaseCreateNestedManyWithoutStudentInput
+  studentThemePurchases?: Prisma.StudentThemePurchaseCreateNestedManyWithoutStudentInput
+  devCoinEntries?: Prisma.DevCoinEntryCreateNestedManyWithoutStudentInput
+  authoredDevCoinEntries?: Prisma.DevCoinEntryCreateNestedManyWithoutAuthorInput
+  stickerCopies?: Prisma.StickerCopyCreateNestedManyWithoutOwnerInput
+  stickerPackPurchases?: Prisma.StickerPackPurchaseCreateNestedManyWithoutStudentInput
+  stickerListings?: Prisma.StickerListingCreateNestedManyWithoutSellerInput
+  stickerPurchases?: Prisma.StickerListingCreateNestedManyWithoutBuyerInput
+  stickerTradesSold?: Prisma.StickerTradeCreateNestedManyWithoutSellerInput
+  stickerTradesBought?: Prisma.StickerTradeCreateNestedManyWithoutBuyerInput
+  stickerDonationsSent?: Prisma.StickerDonationCreateNestedManyWithoutSenderInput
+  stickerDonationsReceived?: Prisma.StickerDonationCreateNestedManyWithoutRecipientInput
+  collectionPurchaseRequests?: Prisma.TeacherCollectionPurchaseRequestCreateNestedManyWithoutTeacherInput
+  collectionOffers?: Prisma.TeacherCollectionOfferCreateNestedManyWithoutStudentInput
+  collectionPurchasesAsTeacher?: Prisma.TeacherCollectionPurchaseCreateNestedManyWithoutTeacherInput
+  collectionPurchasesAsStudent?: Prisma.TeacherCollectionPurchaseCreateNestedManyWithoutStudentInput
+  patentProgress?: Prisma.StudentPatentProgressCreateNestedOneWithoutStudentInput
+  patentRewardClaims?: Prisma.PatentRewardClaimCreateNestedManyWithoutStudentInput
+  treasuryEntriesAuthored?: Prisma.DevCoinTreasuryEntryCreateNestedManyWithoutAuthorInput
+  devCoinTransfersSent?: Prisma.DevCoinTransferCreateNestedManyWithoutSenderInput
+  devCoinTransfersReceived?: Prisma.DevCoinTransferCreateNestedManyWithoutRecipientInput
+  ownedPongRooms?: Prisma.PongRoomCreateNestedManyWithoutOwnerInput
+  wonPongRooms?: Prisma.PongRoomCreateNestedManyWithoutWinnerInput
+  lostPongRooms?: Prisma.PongRoomCreateNestedManyWithoutLoserInput
+  pongPlayers?: Prisma.PongPlayerCreateNestedManyWithoutStudentInput
+  pongJoinRequests?: Prisma.PongJoinRequestCreateNestedManyWithoutStudentInput
+  pongPoints?: Prisma.PongPointCreateNestedManyWithoutScorerInput
+  ownedTicTacToeRooms?: Prisma.TicTacToeRoomCreateNestedManyWithoutOwnerInput
+  guestTicTacToeRooms?: Prisma.TicTacToeRoomCreateNestedManyWithoutGuestInput
+  wonTicTacToeRooms?: Prisma.TicTacToeRoomCreateNestedManyWithoutWinnerInput
+  wonTicTacToeRounds?: Prisma.TicTacToeRoundCreateNestedManyWithoutWinnerInput
+  ticTacToeSoloGames?: Prisma.TicTacToeSoloGameCreateNestedManyWithoutStudentInput
+  sudokuGames?: Prisma.SudokuGameCreateNestedManyWithoutStudentInput
+  ownedLudoRooms?: Prisma.LudoRoomCreateNestedManyWithoutOwnerInput
+  ludoPlayers?: Prisma.LudoPlayerCreateNestedManyWithoutStudentInput
+  sentLudoInvitations?: Prisma.LudoInvitationCreateNestedManyWithoutInviterInput
+  receivedLudoInvitations?: Prisma.LudoInvitationCreateNestedManyWithoutInviteeInput
+  ludoBlocksCreated?: Prisma.LudoInvitationBlockCreateNestedManyWithoutBlockerInput
+  ludoBlocksReceived?: Prisma.LudoInvitationBlockCreateNestedManyWithoutBlockedInput
+  createdXpGrantCodes?: Prisma.XpGrantCodeCreateNestedManyWithoutCreatedByInput
+  xpGrantRedemptions?: Prisma.XpGrantRedemptionCreateNestedManyWithoutStudentInput
+  ownedBattleshipRooms?: Prisma.BattleshipRoomCreateNestedManyWithoutOwnerInput
+  guestBattleshipRooms?: Prisma.BattleshipRoomCreateNestedManyWithoutGuestInput
+  battleshipTurns?: Prisma.BattleshipRoomCreateNestedManyWithoutCurrentTurnInput
+  wonBattleshipRooms?: Prisma.BattleshipRoomCreateNestedManyWithoutWinnerInput
+  lostBattleshipRooms?: Prisma.BattleshipRoomCreateNestedManyWithoutLoserInput
+  battleshipBoards?: Prisma.BattleshipBoardCreateNestedManyWithoutStudentInput
+  battleshipShotsFired?: Prisma.BattleshipShotCreateNestedManyWithoutAttackerInput
+  battleshipShotsReceived?: Prisma.BattleshipShotCreateNestedManyWithoutDefenderInput
+  investmentPositions?: Prisma.InvestmentPositionCreateNestedManyWithoutStudentInput
+  investmentTransactions?: Prisma.InvestmentTransactionCreateNestedManyWithoutStudentInput
+  investmentReserveEntries?: Prisma.InvestmentReserveEntryCreateNestedManyWithoutAuthorInput
+  complaintsFiled?: Prisma.StudentComplaintCreateNestedManyWithoutReporterInput
+  complaintsReceived?: Prisma.StudentComplaintCreateNestedManyWithoutTargetInput
+  complaintsRevoked?: Prisma.StudentComplaintCreateNestedManyWithoutRevokedByInput
+  brexChats?: Prisma.BrexChatCreateNestedManyWithoutStudentInput
+  brexRuns?: Prisma.BrexRunCreateNestedManyWithoutStudentInput
+  brexTokenAccounts?: Prisma.BrexTokenAccountCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutAuthoredMakerQuizzesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  passwordHash: string
+  xp?: number
+  devCoins?: number
+  accessCode: string
+  originSchoolClass?: $Enums.SchoolClass | null
+  status?: $Enums.UserStatus
+  role: $Enums.Role
+  profileAvatar?: string
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
+  xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
+  authoredXp?: Prisma.XpEntryUncheckedCreateNestedManyWithoutAuthorInput
+  behaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutStudentInput
+  ratedBehaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutTeacherInput
+  cleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutStudentInput
+  confirmedCleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  auditActions?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTargetInput
+  authoredActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAuthorInput
+  activityRecipients?: Prisma.ActivityRecipientUncheckedCreateNestedManyWithoutStudentInput
+  activitySubmissions?: Prisma.ActivitySubmissionUncheckedCreateNestedManyWithoutStudentInput
+  activityAnswers?: Prisma.ActivityAnswerUncheckedCreateNestedManyWithoutStudentInput
+  activityTeamMemberships?: Prisma.ActivityTeamMemberUncheckedCreateNestedManyWithoutStudentInput
+  activityAwards?: Prisma.ActivityAwardUncheckedCreateNestedManyWithoutStudentInput
+  lessonParticipations?: Prisma.LessonParticipantUncheckedCreateNestedManyWithoutStudentInput
+  authoredNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutAuthorInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutStudentInput
+  profileAvatarPurchases?: Prisma.ProfileAvatarPurchaseUncheckedCreateNestedManyWithoutStudentInput
+  studentThemePurchases?: Prisma.StudentThemePurchaseUncheckedCreateNestedManyWithoutStudentInput
+  devCoinEntries?: Prisma.DevCoinEntryUncheckedCreateNestedManyWithoutStudentInput
+  authoredDevCoinEntries?: Prisma.DevCoinEntryUncheckedCreateNestedManyWithoutAuthorInput
+  stickerCopies?: Prisma.StickerCopyUncheckedCreateNestedManyWithoutOwnerInput
+  stickerPackPurchases?: Prisma.StickerPackPurchaseUncheckedCreateNestedManyWithoutStudentInput
+  stickerListings?: Prisma.StickerListingUncheckedCreateNestedManyWithoutSellerInput
+  stickerPurchases?: Prisma.StickerListingUncheckedCreateNestedManyWithoutBuyerInput
+  stickerTradesSold?: Prisma.StickerTradeUncheckedCreateNestedManyWithoutSellerInput
+  stickerTradesBought?: Prisma.StickerTradeUncheckedCreateNestedManyWithoutBuyerInput
+  stickerDonationsSent?: Prisma.StickerDonationUncheckedCreateNestedManyWithoutSenderInput
+  stickerDonationsReceived?: Prisma.StickerDonationUncheckedCreateNestedManyWithoutRecipientInput
+  collectionPurchaseRequests?: Prisma.TeacherCollectionPurchaseRequestUncheckedCreateNestedManyWithoutTeacherInput
+  collectionOffers?: Prisma.TeacherCollectionOfferUncheckedCreateNestedManyWithoutStudentInput
+  collectionPurchasesAsTeacher?: Prisma.TeacherCollectionPurchaseUncheckedCreateNestedManyWithoutTeacherInput
+  collectionPurchasesAsStudent?: Prisma.TeacherCollectionPurchaseUncheckedCreateNestedManyWithoutStudentInput
+  patentProgress?: Prisma.StudentPatentProgressUncheckedCreateNestedOneWithoutStudentInput
+  patentRewardClaims?: Prisma.PatentRewardClaimUncheckedCreateNestedManyWithoutStudentInput
+  treasuryEntriesAuthored?: Prisma.DevCoinTreasuryEntryUncheckedCreateNestedManyWithoutAuthorInput
+  devCoinTransfersSent?: Prisma.DevCoinTransferUncheckedCreateNestedManyWithoutSenderInput
+  devCoinTransfersReceived?: Prisma.DevCoinTransferUncheckedCreateNestedManyWithoutRecipientInput
+  ownedPongRooms?: Prisma.PongRoomUncheckedCreateNestedManyWithoutOwnerInput
+  wonPongRooms?: Prisma.PongRoomUncheckedCreateNestedManyWithoutWinnerInput
+  lostPongRooms?: Prisma.PongRoomUncheckedCreateNestedManyWithoutLoserInput
+  pongPlayers?: Prisma.PongPlayerUncheckedCreateNestedManyWithoutStudentInput
+  pongJoinRequests?: Prisma.PongJoinRequestUncheckedCreateNestedManyWithoutStudentInput
+  pongPoints?: Prisma.PongPointUncheckedCreateNestedManyWithoutScorerInput
+  ownedTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedCreateNestedManyWithoutOwnerInput
+  guestTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedCreateNestedManyWithoutGuestInput
+  wonTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedCreateNestedManyWithoutWinnerInput
+  wonTicTacToeRounds?: Prisma.TicTacToeRoundUncheckedCreateNestedManyWithoutWinnerInput
+  ticTacToeSoloGames?: Prisma.TicTacToeSoloGameUncheckedCreateNestedManyWithoutStudentInput
+  sudokuGames?: Prisma.SudokuGameUncheckedCreateNestedManyWithoutStudentInput
+  ownedLudoRooms?: Prisma.LudoRoomUncheckedCreateNestedManyWithoutOwnerInput
+  ludoPlayers?: Prisma.LudoPlayerUncheckedCreateNestedManyWithoutStudentInput
+  sentLudoInvitations?: Prisma.LudoInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedLudoInvitations?: Prisma.LudoInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  ludoBlocksCreated?: Prisma.LudoInvitationBlockUncheckedCreateNestedManyWithoutBlockerInput
+  ludoBlocksReceived?: Prisma.LudoInvitationBlockUncheckedCreateNestedManyWithoutBlockedInput
+  createdXpGrantCodes?: Prisma.XpGrantCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  xpGrantRedemptions?: Prisma.XpGrantRedemptionUncheckedCreateNestedManyWithoutStudentInput
+  ownedBattleshipRooms?: Prisma.BattleshipRoomUncheckedCreateNestedManyWithoutOwnerInput
+  guestBattleshipRooms?: Prisma.BattleshipRoomUncheckedCreateNestedManyWithoutGuestInput
+  battleshipTurns?: Prisma.BattleshipRoomUncheckedCreateNestedManyWithoutCurrentTurnInput
+  wonBattleshipRooms?: Prisma.BattleshipRoomUncheckedCreateNestedManyWithoutWinnerInput
+  lostBattleshipRooms?: Prisma.BattleshipRoomUncheckedCreateNestedManyWithoutLoserInput
+  battleshipBoards?: Prisma.BattleshipBoardUncheckedCreateNestedManyWithoutStudentInput
+  battleshipShotsFired?: Prisma.BattleshipShotUncheckedCreateNestedManyWithoutAttackerInput
+  battleshipShotsReceived?: Prisma.BattleshipShotUncheckedCreateNestedManyWithoutDefenderInput
+  investmentPositions?: Prisma.InvestmentPositionUncheckedCreateNestedManyWithoutStudentInput
+  investmentTransactions?: Prisma.InvestmentTransactionUncheckedCreateNestedManyWithoutStudentInput
+  investmentReserveEntries?: Prisma.InvestmentReserveEntryUncheckedCreateNestedManyWithoutAuthorInput
+  complaintsFiled?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutReporterInput
+  complaintsReceived?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutTargetInput
+  complaintsRevoked?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutRevokedByInput
+  brexChats?: Prisma.BrexChatUncheckedCreateNestedManyWithoutStudentInput
+  brexRuns?: Prisma.BrexRunUncheckedCreateNestedManyWithoutStudentInput
+  brexTokenAccounts?: Prisma.BrexTokenAccountUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutAuthoredMakerQuizzesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuthoredMakerQuizzesInput, Prisma.UserUncheckedCreateWithoutAuthoredMakerQuizzesInput>
+}
+
+export type UserUpsertWithoutAuthoredMakerQuizzesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuthoredMakerQuizzesInput, Prisma.UserUncheckedUpdateWithoutAuthoredMakerQuizzesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuthoredMakerQuizzesInput, Prisma.UserUncheckedCreateWithoutAuthoredMakerQuizzesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuthoredMakerQuizzesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuthoredMakerQuizzesInput, Prisma.UserUncheckedUpdateWithoutAuthoredMakerQuizzesInput>
+}
+
+export type UserUpdateWithoutAuthoredMakerQuizzesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  xp?: Prisma.IntFieldUpdateOperationsInput | number
+  devCoins?: Prisma.IntFieldUpdateOperationsInput | number
+  accessCode?: Prisma.StringFieldUpdateOperationsInput | string
+  originSchoolClass?: Prisma.NullableEnumSchoolClassFieldUpdateOperationsInput | $Enums.SchoolClass | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  profileAvatar?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
+  xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
+  authoredXp?: Prisma.XpEntryUpdateManyWithoutAuthorNestedInput
+  behaviors?: Prisma.BehaviorRatingUpdateManyWithoutStudentNestedInput
+  ratedBehaviors?: Prisma.BehaviorRatingUpdateManyWithoutTeacherNestedInput
+  cleanups?: Prisma.CleanupAssignmentUpdateManyWithoutStudentNestedInput
+  confirmedCleanups?: Prisma.CleanupAssignmentUpdateManyWithoutTeacherNestedInput
+  auditActions?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditLogUpdateManyWithoutTargetNestedInput
+  authoredActivities?: Prisma.ActivityUpdateManyWithoutAuthorNestedInput
+  activityRecipients?: Prisma.ActivityRecipientUpdateManyWithoutStudentNestedInput
+  activitySubmissions?: Prisma.ActivitySubmissionUpdateManyWithoutStudentNestedInput
+  activityAnswers?: Prisma.ActivityAnswerUpdateManyWithoutStudentNestedInput
+  activityTeamMemberships?: Prisma.ActivityTeamMemberUpdateManyWithoutStudentNestedInput
+  activityAwards?: Prisma.ActivityAwardUpdateManyWithoutStudentNestedInput
+  lessonParticipations?: Prisma.LessonParticipantUpdateManyWithoutStudentNestedInput
+  authoredNotifications?: Prisma.NotificationUpdateManyWithoutAuthorNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutStudentNestedInput
+  profileAvatarPurchases?: Prisma.ProfileAvatarPurchaseUpdateManyWithoutStudentNestedInput
+  studentThemePurchases?: Prisma.StudentThemePurchaseUpdateManyWithoutStudentNestedInput
+  devCoinEntries?: Prisma.DevCoinEntryUpdateManyWithoutStudentNestedInput
+  authoredDevCoinEntries?: Prisma.DevCoinEntryUpdateManyWithoutAuthorNestedInput
+  stickerCopies?: Prisma.StickerCopyUpdateManyWithoutOwnerNestedInput
+  stickerPackPurchases?: Prisma.StickerPackPurchaseUpdateManyWithoutStudentNestedInput
+  stickerListings?: Prisma.StickerListingUpdateManyWithoutSellerNestedInput
+  stickerPurchases?: Prisma.StickerListingUpdateManyWithoutBuyerNestedInput
+  stickerTradesSold?: Prisma.StickerTradeUpdateManyWithoutSellerNestedInput
+  stickerTradesBought?: Prisma.StickerTradeUpdateManyWithoutBuyerNestedInput
+  stickerDonationsSent?: Prisma.StickerDonationUpdateManyWithoutSenderNestedInput
+  stickerDonationsReceived?: Prisma.StickerDonationUpdateManyWithoutRecipientNestedInput
+  collectionPurchaseRequests?: Prisma.TeacherCollectionPurchaseRequestUpdateManyWithoutTeacherNestedInput
+  collectionOffers?: Prisma.TeacherCollectionOfferUpdateManyWithoutStudentNestedInput
+  collectionPurchasesAsTeacher?: Prisma.TeacherCollectionPurchaseUpdateManyWithoutTeacherNestedInput
+  collectionPurchasesAsStudent?: Prisma.TeacherCollectionPurchaseUpdateManyWithoutStudentNestedInput
+  patentProgress?: Prisma.StudentPatentProgressUpdateOneWithoutStudentNestedInput
+  patentRewardClaims?: Prisma.PatentRewardClaimUpdateManyWithoutStudentNestedInput
+  treasuryEntriesAuthored?: Prisma.DevCoinTreasuryEntryUpdateManyWithoutAuthorNestedInput
+  devCoinTransfersSent?: Prisma.DevCoinTransferUpdateManyWithoutSenderNestedInput
+  devCoinTransfersReceived?: Prisma.DevCoinTransferUpdateManyWithoutRecipientNestedInput
+  ownedPongRooms?: Prisma.PongRoomUpdateManyWithoutOwnerNestedInput
+  wonPongRooms?: Prisma.PongRoomUpdateManyWithoutWinnerNestedInput
+  lostPongRooms?: Prisma.PongRoomUpdateManyWithoutLoserNestedInput
+  pongPlayers?: Prisma.PongPlayerUpdateManyWithoutStudentNestedInput
+  pongJoinRequests?: Prisma.PongJoinRequestUpdateManyWithoutStudentNestedInput
+  pongPoints?: Prisma.PongPointUpdateManyWithoutScorerNestedInput
+  ownedTicTacToeRooms?: Prisma.TicTacToeRoomUpdateManyWithoutOwnerNestedInput
+  guestTicTacToeRooms?: Prisma.TicTacToeRoomUpdateManyWithoutGuestNestedInput
+  wonTicTacToeRooms?: Prisma.TicTacToeRoomUpdateManyWithoutWinnerNestedInput
+  wonTicTacToeRounds?: Prisma.TicTacToeRoundUpdateManyWithoutWinnerNestedInput
+  ticTacToeSoloGames?: Prisma.TicTacToeSoloGameUpdateManyWithoutStudentNestedInput
+  sudokuGames?: Prisma.SudokuGameUpdateManyWithoutStudentNestedInput
+  ownedLudoRooms?: Prisma.LudoRoomUpdateManyWithoutOwnerNestedInput
+  ludoPlayers?: Prisma.LudoPlayerUpdateManyWithoutStudentNestedInput
+  sentLudoInvitations?: Prisma.LudoInvitationUpdateManyWithoutInviterNestedInput
+  receivedLudoInvitations?: Prisma.LudoInvitationUpdateManyWithoutInviteeNestedInput
+  ludoBlocksCreated?: Prisma.LudoInvitationBlockUpdateManyWithoutBlockerNestedInput
+  ludoBlocksReceived?: Prisma.LudoInvitationBlockUpdateManyWithoutBlockedNestedInput
+  createdXpGrantCodes?: Prisma.XpGrantCodeUpdateManyWithoutCreatedByNestedInput
+  xpGrantRedemptions?: Prisma.XpGrantRedemptionUpdateManyWithoutStudentNestedInput
+  ownedBattleshipRooms?: Prisma.BattleshipRoomUpdateManyWithoutOwnerNestedInput
+  guestBattleshipRooms?: Prisma.BattleshipRoomUpdateManyWithoutGuestNestedInput
+  battleshipTurns?: Prisma.BattleshipRoomUpdateManyWithoutCurrentTurnNestedInput
+  wonBattleshipRooms?: Prisma.BattleshipRoomUpdateManyWithoutWinnerNestedInput
+  lostBattleshipRooms?: Prisma.BattleshipRoomUpdateManyWithoutLoserNestedInput
+  battleshipBoards?: Prisma.BattleshipBoardUpdateManyWithoutStudentNestedInput
+  battleshipShotsFired?: Prisma.BattleshipShotUpdateManyWithoutAttackerNestedInput
+  battleshipShotsReceived?: Prisma.BattleshipShotUpdateManyWithoutDefenderNestedInput
+  investmentPositions?: Prisma.InvestmentPositionUpdateManyWithoutStudentNestedInput
+  investmentTransactions?: Prisma.InvestmentTransactionUpdateManyWithoutStudentNestedInput
+  investmentReserveEntries?: Prisma.InvestmentReserveEntryUpdateManyWithoutAuthorNestedInput
+  complaintsFiled?: Prisma.StudentComplaintUpdateManyWithoutReporterNestedInput
+  complaintsReceived?: Prisma.StudentComplaintUpdateManyWithoutTargetNestedInput
+  complaintsRevoked?: Prisma.StudentComplaintUpdateManyWithoutRevokedByNestedInput
+  brexChats?: Prisma.BrexChatUpdateManyWithoutStudentNestedInput
+  brexRuns?: Prisma.BrexRunUpdateManyWithoutStudentNestedInput
+  brexTokenAccounts?: Prisma.BrexTokenAccountUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuthoredMakerQuizzesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  xp?: Prisma.IntFieldUpdateOperationsInput | number
+  devCoins?: Prisma.IntFieldUpdateOperationsInput | number
+  accessCode?: Prisma.StringFieldUpdateOperationsInput | string
+  originSchoolClass?: Prisma.NullableEnumSchoolClassFieldUpdateOperationsInput | $Enums.SchoolClass | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  profileAvatar?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
+  xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
+  authoredXp?: Prisma.XpEntryUncheckedUpdateManyWithoutAuthorNestedInput
+  behaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutStudentNestedInput
+  ratedBehaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutTeacherNestedInput
+  cleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutStudentNestedInput
+  confirmedCleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  auditActions?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditLogUncheckedUpdateManyWithoutTargetNestedInput
+  authoredActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAuthorNestedInput
+  activityRecipients?: Prisma.ActivityRecipientUncheckedUpdateManyWithoutStudentNestedInput
+  activitySubmissions?: Prisma.ActivitySubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  activityAnswers?: Prisma.ActivityAnswerUncheckedUpdateManyWithoutStudentNestedInput
+  activityTeamMemberships?: Prisma.ActivityTeamMemberUncheckedUpdateManyWithoutStudentNestedInput
+  activityAwards?: Prisma.ActivityAwardUncheckedUpdateManyWithoutStudentNestedInput
+  lessonParticipations?: Prisma.LessonParticipantUncheckedUpdateManyWithoutStudentNestedInput
+  authoredNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutAuthorNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutStudentNestedInput
+  profileAvatarPurchases?: Prisma.ProfileAvatarPurchaseUncheckedUpdateManyWithoutStudentNestedInput
+  studentThemePurchases?: Prisma.StudentThemePurchaseUncheckedUpdateManyWithoutStudentNestedInput
+  devCoinEntries?: Prisma.DevCoinEntryUncheckedUpdateManyWithoutStudentNestedInput
+  authoredDevCoinEntries?: Prisma.DevCoinEntryUncheckedUpdateManyWithoutAuthorNestedInput
+  stickerCopies?: Prisma.StickerCopyUncheckedUpdateManyWithoutOwnerNestedInput
+  stickerPackPurchases?: Prisma.StickerPackPurchaseUncheckedUpdateManyWithoutStudentNestedInput
+  stickerListings?: Prisma.StickerListingUncheckedUpdateManyWithoutSellerNestedInput
+  stickerPurchases?: Prisma.StickerListingUncheckedUpdateManyWithoutBuyerNestedInput
+  stickerTradesSold?: Prisma.StickerTradeUncheckedUpdateManyWithoutSellerNestedInput
+  stickerTradesBought?: Prisma.StickerTradeUncheckedUpdateManyWithoutBuyerNestedInput
+  stickerDonationsSent?: Prisma.StickerDonationUncheckedUpdateManyWithoutSenderNestedInput
+  stickerDonationsReceived?: Prisma.StickerDonationUncheckedUpdateManyWithoutRecipientNestedInput
+  collectionPurchaseRequests?: Prisma.TeacherCollectionPurchaseRequestUncheckedUpdateManyWithoutTeacherNestedInput
+  collectionOffers?: Prisma.TeacherCollectionOfferUncheckedUpdateManyWithoutStudentNestedInput
+  collectionPurchasesAsTeacher?: Prisma.TeacherCollectionPurchaseUncheckedUpdateManyWithoutTeacherNestedInput
+  collectionPurchasesAsStudent?: Prisma.TeacherCollectionPurchaseUncheckedUpdateManyWithoutStudentNestedInput
+  patentProgress?: Prisma.StudentPatentProgressUncheckedUpdateOneWithoutStudentNestedInput
+  patentRewardClaims?: Prisma.PatentRewardClaimUncheckedUpdateManyWithoutStudentNestedInput
+  treasuryEntriesAuthored?: Prisma.DevCoinTreasuryEntryUncheckedUpdateManyWithoutAuthorNestedInput
+  devCoinTransfersSent?: Prisma.DevCoinTransferUncheckedUpdateManyWithoutSenderNestedInput
+  devCoinTransfersReceived?: Prisma.DevCoinTransferUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedPongRooms?: Prisma.PongRoomUncheckedUpdateManyWithoutOwnerNestedInput
+  wonPongRooms?: Prisma.PongRoomUncheckedUpdateManyWithoutWinnerNestedInput
+  lostPongRooms?: Prisma.PongRoomUncheckedUpdateManyWithoutLoserNestedInput
+  pongPlayers?: Prisma.PongPlayerUncheckedUpdateManyWithoutStudentNestedInput
+  pongJoinRequests?: Prisma.PongJoinRequestUncheckedUpdateManyWithoutStudentNestedInput
+  pongPoints?: Prisma.PongPointUncheckedUpdateManyWithoutScorerNestedInput
+  ownedTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedUpdateManyWithoutOwnerNestedInput
+  guestTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedUpdateManyWithoutGuestNestedInput
+  wonTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedUpdateManyWithoutWinnerNestedInput
+  wonTicTacToeRounds?: Prisma.TicTacToeRoundUncheckedUpdateManyWithoutWinnerNestedInput
+  ticTacToeSoloGames?: Prisma.TicTacToeSoloGameUncheckedUpdateManyWithoutStudentNestedInput
+  sudokuGames?: Prisma.SudokuGameUncheckedUpdateManyWithoutStudentNestedInput
+  ownedLudoRooms?: Prisma.LudoRoomUncheckedUpdateManyWithoutOwnerNestedInput
+  ludoPlayers?: Prisma.LudoPlayerUncheckedUpdateManyWithoutStudentNestedInput
+  sentLudoInvitations?: Prisma.LudoInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedLudoInvitations?: Prisma.LudoInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  ludoBlocksCreated?: Prisma.LudoInvitationBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  ludoBlocksReceived?: Prisma.LudoInvitationBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  createdXpGrantCodes?: Prisma.XpGrantCodeUncheckedUpdateManyWithoutCreatedByNestedInput
+  xpGrantRedemptions?: Prisma.XpGrantRedemptionUncheckedUpdateManyWithoutStudentNestedInput
+  ownedBattleshipRooms?: Prisma.BattleshipRoomUncheckedUpdateManyWithoutOwnerNestedInput
+  guestBattleshipRooms?: Prisma.BattleshipRoomUncheckedUpdateManyWithoutGuestNestedInput
+  battleshipTurns?: Prisma.BattleshipRoomUncheckedUpdateManyWithoutCurrentTurnNestedInput
+  wonBattleshipRooms?: Prisma.BattleshipRoomUncheckedUpdateManyWithoutWinnerNestedInput
+  lostBattleshipRooms?: Prisma.BattleshipRoomUncheckedUpdateManyWithoutLoserNestedInput
+  battleshipBoards?: Prisma.BattleshipBoardUncheckedUpdateManyWithoutStudentNestedInput
+  battleshipShotsFired?: Prisma.BattleshipShotUncheckedUpdateManyWithoutAttackerNestedInput
+  battleshipShotsReceived?: Prisma.BattleshipShotUncheckedUpdateManyWithoutDefenderNestedInput
+  investmentPositions?: Prisma.InvestmentPositionUncheckedUpdateManyWithoutStudentNestedInput
+  investmentTransactions?: Prisma.InvestmentTransactionUncheckedUpdateManyWithoutStudentNestedInput
+  investmentReserveEntries?: Prisma.InvestmentReserveEntryUncheckedUpdateManyWithoutAuthorNestedInput
+  complaintsFiled?: Prisma.StudentComplaintUncheckedUpdateManyWithoutReporterNestedInput
+  complaintsReceived?: Prisma.StudentComplaintUncheckedUpdateManyWithoutTargetNestedInput
+  complaintsRevoked?: Prisma.StudentComplaintUncheckedUpdateManyWithoutRevokedByNestedInput
+  brexChats?: Prisma.BrexChatUncheckedUpdateManyWithoutStudentNestedInput
+  brexRuns?: Prisma.BrexRunUncheckedUpdateManyWithoutStudentNestedInput
+  brexTokenAccounts?: Prisma.BrexTokenAccountUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserCreateWithoutMakerQuizEntriesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  passwordHash: string
+  xp?: number
+  devCoins?: number
+  accessCode: string
+  originSchoolClass?: $Enums.SchoolClass | null
+  status?: $Enums.UserStatus
+  role: $Enums.Role
+  profileAvatar?: string
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
+  xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
+  authoredXp?: Prisma.XpEntryCreateNestedManyWithoutAuthorInput
+  behaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutStudentInput
+  ratedBehaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutTeacherInput
+  cleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutStudentInput
+  confirmedCleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutTeacherInput
+  auditActions?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditLogCreateNestedManyWithoutTargetInput
+  authoredActivities?: Prisma.ActivityCreateNestedManyWithoutAuthorInput
+  activityRecipients?: Prisma.ActivityRecipientCreateNestedManyWithoutStudentInput
+  activitySubmissions?: Prisma.ActivitySubmissionCreateNestedManyWithoutStudentInput
+  activityAnswers?: Prisma.ActivityAnswerCreateNestedManyWithoutStudentInput
+  activityTeamMemberships?: Prisma.ActivityTeamMemberCreateNestedManyWithoutStudentInput
+  activityAwards?: Prisma.ActivityAwardCreateNestedManyWithoutStudentInput
+  lessonParticipations?: Prisma.LessonParticipantCreateNestedManyWithoutStudentInput
+  authoredNotifications?: Prisma.NotificationCreateNestedManyWithoutAuthorInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutStudentInput
+  profileAvatarPurchases?: Prisma.ProfileAvatarPurchaseCreateNestedManyWithoutStudentInput
+  studentThemePurchases?: Prisma.StudentThemePurchaseCreateNestedManyWithoutStudentInput
+  devCoinEntries?: Prisma.DevCoinEntryCreateNestedManyWithoutStudentInput
+  authoredDevCoinEntries?: Prisma.DevCoinEntryCreateNestedManyWithoutAuthorInput
+  stickerCopies?: Prisma.StickerCopyCreateNestedManyWithoutOwnerInput
+  stickerPackPurchases?: Prisma.StickerPackPurchaseCreateNestedManyWithoutStudentInput
+  stickerListings?: Prisma.StickerListingCreateNestedManyWithoutSellerInput
+  stickerPurchases?: Prisma.StickerListingCreateNestedManyWithoutBuyerInput
+  stickerTradesSold?: Prisma.StickerTradeCreateNestedManyWithoutSellerInput
+  stickerTradesBought?: Prisma.StickerTradeCreateNestedManyWithoutBuyerInput
+  stickerDonationsSent?: Prisma.StickerDonationCreateNestedManyWithoutSenderInput
+  stickerDonationsReceived?: Prisma.StickerDonationCreateNestedManyWithoutRecipientInput
+  collectionPurchaseRequests?: Prisma.TeacherCollectionPurchaseRequestCreateNestedManyWithoutTeacherInput
+  collectionOffers?: Prisma.TeacherCollectionOfferCreateNestedManyWithoutStudentInput
+  collectionPurchasesAsTeacher?: Prisma.TeacherCollectionPurchaseCreateNestedManyWithoutTeacherInput
+  collectionPurchasesAsStudent?: Prisma.TeacherCollectionPurchaseCreateNestedManyWithoutStudentInput
+  patentProgress?: Prisma.StudentPatentProgressCreateNestedOneWithoutStudentInput
+  patentRewardClaims?: Prisma.PatentRewardClaimCreateNestedManyWithoutStudentInput
+  treasuryEntriesAuthored?: Prisma.DevCoinTreasuryEntryCreateNestedManyWithoutAuthorInput
+  devCoinTransfersSent?: Prisma.DevCoinTransferCreateNestedManyWithoutSenderInput
+  devCoinTransfersReceived?: Prisma.DevCoinTransferCreateNestedManyWithoutRecipientInput
+  ownedPongRooms?: Prisma.PongRoomCreateNestedManyWithoutOwnerInput
+  wonPongRooms?: Prisma.PongRoomCreateNestedManyWithoutWinnerInput
+  lostPongRooms?: Prisma.PongRoomCreateNestedManyWithoutLoserInput
+  pongPlayers?: Prisma.PongPlayerCreateNestedManyWithoutStudentInput
+  pongJoinRequests?: Prisma.PongJoinRequestCreateNestedManyWithoutStudentInput
+  pongPoints?: Prisma.PongPointCreateNestedManyWithoutScorerInput
+  ownedTicTacToeRooms?: Prisma.TicTacToeRoomCreateNestedManyWithoutOwnerInput
+  guestTicTacToeRooms?: Prisma.TicTacToeRoomCreateNestedManyWithoutGuestInput
+  wonTicTacToeRooms?: Prisma.TicTacToeRoomCreateNestedManyWithoutWinnerInput
+  wonTicTacToeRounds?: Prisma.TicTacToeRoundCreateNestedManyWithoutWinnerInput
+  ticTacToeSoloGames?: Prisma.TicTacToeSoloGameCreateNestedManyWithoutStudentInput
+  sudokuGames?: Prisma.SudokuGameCreateNestedManyWithoutStudentInput
+  ownedLudoRooms?: Prisma.LudoRoomCreateNestedManyWithoutOwnerInput
+  ludoPlayers?: Prisma.LudoPlayerCreateNestedManyWithoutStudentInput
+  sentLudoInvitations?: Prisma.LudoInvitationCreateNestedManyWithoutInviterInput
+  receivedLudoInvitations?: Prisma.LudoInvitationCreateNestedManyWithoutInviteeInput
+  ludoBlocksCreated?: Prisma.LudoInvitationBlockCreateNestedManyWithoutBlockerInput
+  ludoBlocksReceived?: Prisma.LudoInvitationBlockCreateNestedManyWithoutBlockedInput
+  createdXpGrantCodes?: Prisma.XpGrantCodeCreateNestedManyWithoutCreatedByInput
+  xpGrantRedemptions?: Prisma.XpGrantRedemptionCreateNestedManyWithoutStudentInput
+  ownedBattleshipRooms?: Prisma.BattleshipRoomCreateNestedManyWithoutOwnerInput
+  guestBattleshipRooms?: Prisma.BattleshipRoomCreateNestedManyWithoutGuestInput
+  battleshipTurns?: Prisma.BattleshipRoomCreateNestedManyWithoutCurrentTurnInput
+  wonBattleshipRooms?: Prisma.BattleshipRoomCreateNestedManyWithoutWinnerInput
+  lostBattleshipRooms?: Prisma.BattleshipRoomCreateNestedManyWithoutLoserInput
+  battleshipBoards?: Prisma.BattleshipBoardCreateNestedManyWithoutStudentInput
+  battleshipShotsFired?: Prisma.BattleshipShotCreateNestedManyWithoutAttackerInput
+  battleshipShotsReceived?: Prisma.BattleshipShotCreateNestedManyWithoutDefenderInput
+  investmentPositions?: Prisma.InvestmentPositionCreateNestedManyWithoutStudentInput
+  investmentTransactions?: Prisma.InvestmentTransactionCreateNestedManyWithoutStudentInput
+  investmentReserveEntries?: Prisma.InvestmentReserveEntryCreateNestedManyWithoutAuthorInput
+  complaintsFiled?: Prisma.StudentComplaintCreateNestedManyWithoutReporterInput
+  complaintsReceived?: Prisma.StudentComplaintCreateNestedManyWithoutTargetInput
+  complaintsRevoked?: Prisma.StudentComplaintCreateNestedManyWithoutRevokedByInput
+  brexChats?: Prisma.BrexChatCreateNestedManyWithoutStudentInput
+  brexRuns?: Prisma.BrexRunCreateNestedManyWithoutStudentInput
+  brexTokenAccounts?: Prisma.BrexTokenAccountCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutMakerQuizEntriesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  passwordHash: string
+  xp?: number
+  devCoins?: number
+  accessCode: string
+  originSchoolClass?: $Enums.SchoolClass | null
+  status?: $Enums.UserStatus
+  role: $Enums.Role
+  profileAvatar?: string
+  sessionVersion?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  lastSeenAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
+  xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
+  authoredXp?: Prisma.XpEntryUncheckedCreateNestedManyWithoutAuthorInput
+  behaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutStudentInput
+  ratedBehaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutTeacherInput
+  cleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutStudentInput
+  confirmedCleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  auditActions?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTargetInput
+  authoredActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAuthorInput
+  activityRecipients?: Prisma.ActivityRecipientUncheckedCreateNestedManyWithoutStudentInput
+  activitySubmissions?: Prisma.ActivitySubmissionUncheckedCreateNestedManyWithoutStudentInput
+  activityAnswers?: Prisma.ActivityAnswerUncheckedCreateNestedManyWithoutStudentInput
+  activityTeamMemberships?: Prisma.ActivityTeamMemberUncheckedCreateNestedManyWithoutStudentInput
+  activityAwards?: Prisma.ActivityAwardUncheckedCreateNestedManyWithoutStudentInput
+  lessonParticipations?: Prisma.LessonParticipantUncheckedCreateNestedManyWithoutStudentInput
+  authoredNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutAuthorInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutStudentInput
+  profileAvatarPurchases?: Prisma.ProfileAvatarPurchaseUncheckedCreateNestedManyWithoutStudentInput
+  studentThemePurchases?: Prisma.StudentThemePurchaseUncheckedCreateNestedManyWithoutStudentInput
+  devCoinEntries?: Prisma.DevCoinEntryUncheckedCreateNestedManyWithoutStudentInput
+  authoredDevCoinEntries?: Prisma.DevCoinEntryUncheckedCreateNestedManyWithoutAuthorInput
+  stickerCopies?: Prisma.StickerCopyUncheckedCreateNestedManyWithoutOwnerInput
+  stickerPackPurchases?: Prisma.StickerPackPurchaseUncheckedCreateNestedManyWithoutStudentInput
+  stickerListings?: Prisma.StickerListingUncheckedCreateNestedManyWithoutSellerInput
+  stickerPurchases?: Prisma.StickerListingUncheckedCreateNestedManyWithoutBuyerInput
+  stickerTradesSold?: Prisma.StickerTradeUncheckedCreateNestedManyWithoutSellerInput
+  stickerTradesBought?: Prisma.StickerTradeUncheckedCreateNestedManyWithoutBuyerInput
+  stickerDonationsSent?: Prisma.StickerDonationUncheckedCreateNestedManyWithoutSenderInput
+  stickerDonationsReceived?: Prisma.StickerDonationUncheckedCreateNestedManyWithoutRecipientInput
+  collectionPurchaseRequests?: Prisma.TeacherCollectionPurchaseRequestUncheckedCreateNestedManyWithoutTeacherInput
+  collectionOffers?: Prisma.TeacherCollectionOfferUncheckedCreateNestedManyWithoutStudentInput
+  collectionPurchasesAsTeacher?: Prisma.TeacherCollectionPurchaseUncheckedCreateNestedManyWithoutTeacherInput
+  collectionPurchasesAsStudent?: Prisma.TeacherCollectionPurchaseUncheckedCreateNestedManyWithoutStudentInput
+  patentProgress?: Prisma.StudentPatentProgressUncheckedCreateNestedOneWithoutStudentInput
+  patentRewardClaims?: Prisma.PatentRewardClaimUncheckedCreateNestedManyWithoutStudentInput
+  treasuryEntriesAuthored?: Prisma.DevCoinTreasuryEntryUncheckedCreateNestedManyWithoutAuthorInput
+  devCoinTransfersSent?: Prisma.DevCoinTransferUncheckedCreateNestedManyWithoutSenderInput
+  devCoinTransfersReceived?: Prisma.DevCoinTransferUncheckedCreateNestedManyWithoutRecipientInput
+  ownedPongRooms?: Prisma.PongRoomUncheckedCreateNestedManyWithoutOwnerInput
+  wonPongRooms?: Prisma.PongRoomUncheckedCreateNestedManyWithoutWinnerInput
+  lostPongRooms?: Prisma.PongRoomUncheckedCreateNestedManyWithoutLoserInput
+  pongPlayers?: Prisma.PongPlayerUncheckedCreateNestedManyWithoutStudentInput
+  pongJoinRequests?: Prisma.PongJoinRequestUncheckedCreateNestedManyWithoutStudentInput
+  pongPoints?: Prisma.PongPointUncheckedCreateNestedManyWithoutScorerInput
+  ownedTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedCreateNestedManyWithoutOwnerInput
+  guestTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedCreateNestedManyWithoutGuestInput
+  wonTicTacToeRooms?: Prisma.TicTacToeRoomUncheckedCreateNestedManyWithoutWinnerInput
+  wonTicTacToeRounds?: Prisma.TicTacToeRoundUncheckedCreateNestedManyWithoutWinnerInput
+  ticTacToeSoloGames?: Prisma.TicTacToeSoloGameUncheckedCreateNestedManyWithoutStudentInput
+  sudokuGames?: Prisma.SudokuGameUncheckedCreateNestedManyWithoutStudentInput
+  ownedLudoRooms?: Prisma.LudoRoomUncheckedCreateNestedManyWithoutOwnerInput
+  ludoPlayers?: Prisma.LudoPlayerUncheckedCreateNestedManyWithoutStudentInput
+  sentLudoInvitations?: Prisma.LudoInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedLudoInvitations?: Prisma.LudoInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  ludoBlocksCreated?: Prisma.LudoInvitationBlockUncheckedCreateNestedManyWithoutBlockerInput
+  ludoBlocksReceived?: Prisma.LudoInvitationBlockUncheckedCreateNestedManyWithoutBlockedInput
+  createdXpGrantCodes?: Prisma.XpGrantCodeUncheckedCreateNestedManyWithoutCreatedByInput
+  xpGrantRedemptions?: Prisma.XpGrantRedemptionUncheckedCreateNestedManyWithoutStudentInput
+  ownedBattleshipRooms?: Prisma.BattleshipRoomUncheckedCreateNestedManyWithoutOwnerInput
+  guestBattleshipRooms?: Prisma.BattleshipRoomUncheckedCreateNestedManyWithoutGuestInput
+  battleshipTurns?: Prisma.BattleshipRoomUncheckedCreateNestedManyWithoutCurrentTurnInput
+  wonBattleshipRooms?: Prisma.BattleshipRoomUncheckedCreateNestedManyWithoutWinnerInput
+  lostBattleshipRooms?: Prisma.BattleshipRoomUncheckedCreateNestedManyWithoutLoserInput
+  battleshipBoards?: Prisma.BattleshipBoardUncheckedCreateNestedManyWithoutStudentInput
+  battleshipShotsFired?: Prisma.BattleshipShotUncheckedCreateNestedManyWithoutAttackerInput
+  battleshipShotsReceived?: Prisma.BattleshipShotUncheckedCreateNestedManyWithoutDefenderInput
+  investmentPositions?: Prisma.InvestmentPositionUncheckedCreateNestedManyWithoutStudentInput
+  investmentTransactions?: Prisma.InvestmentTransactionUncheckedCreateNestedManyWithoutStudentInput
+  investmentReserveEntries?: Prisma.InvestmentReserveEntryUncheckedCreateNestedManyWithoutAuthorInput
+  complaintsFiled?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutReporterInput
+  complaintsReceived?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutTargetInput
+  complaintsRevoked?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutRevokedByInput
+  brexChats?: Prisma.BrexChatUncheckedCreateNestedManyWithoutStudentInput
+  brexRuns?: Prisma.BrexRunUncheckedCreateNestedManyWithoutStudentInput
+  brexTokenAccounts?: Prisma.BrexTokenAccountUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutMakerQuizEntriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMakerQuizEntriesInput, Prisma.UserUncheckedCreateWithoutMakerQuizEntriesInput>
+}
+
+export type UserUpsertWithoutMakerQuizEntriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMakerQuizEntriesInput, Prisma.UserUncheckedUpdateWithoutMakerQuizEntriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMakerQuizEntriesInput, Prisma.UserUncheckedCreateWithoutMakerQuizEntriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMakerQuizEntriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMakerQuizEntriesInput, Prisma.UserUncheckedUpdateWithoutMakerQuizEntriesInput>
+}
+
+export type UserUpdateWithoutMakerQuizEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  xp?: Prisma.IntFieldUpdateOperationsInput | number
+  devCoins?: Prisma.IntFieldUpdateOperationsInput | number
+  accessCode?: Prisma.StringFieldUpdateOperationsInput | string
+  originSchoolClass?: Prisma.NullableEnumSchoolClassFieldUpdateOperationsInput | $Enums.SchoolClass | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  profileAvatar?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
+  xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
+  authoredXp?: Prisma.XpEntryUpdateManyWithoutAuthorNestedInput
+  behaviors?: Prisma.BehaviorRatingUpdateManyWithoutStudentNestedInput
+  ratedBehaviors?: Prisma.BehaviorRatingUpdateManyWithoutTeacherNestedInput
+  cleanups?: Prisma.CleanupAssignmentUpdateManyWithoutStudentNestedInput
+  confirmedCleanups?: Prisma.CleanupAssignmentUpdateManyWithoutTeacherNestedInput
+  auditActions?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditLogUpdateManyWithoutTargetNestedInput
+  authoredActivities?: Prisma.ActivityUpdateManyWithoutAuthorNestedInput
+  activityRecipients?: Prisma.ActivityRecipientUpdateManyWithoutStudentNestedInput
+  activitySubmissions?: Prisma.ActivitySubmissionUpdateManyWithoutStudentNestedInput
+  activityAnswers?: Prisma.ActivityAnswerUpdateManyWithoutStudentNestedInput
+  activityTeamMemberships?: Prisma.ActivityTeamMemberUpdateManyWithoutStudentNestedInput
+  activityAwards?: Prisma.ActivityAwardUpdateManyWithoutStudentNestedInput
+  lessonParticipations?: Prisma.LessonParticipantUpdateManyWithoutStudentNestedInput
+  authoredNotifications?: Prisma.NotificationUpdateManyWithoutAuthorNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutStudentNestedInput
+  profileAvatarPurchases?: Prisma.ProfileAvatarPurchaseUpdateManyWithoutStudentNestedInput
+  studentThemePurchases?: Prisma.StudentThemePurchaseUpdateManyWithoutStudentNestedInput
+  devCoinEntries?: Prisma.DevCoinEntryUpdateManyWithoutStudentNestedInput
+  authoredDevCoinEntries?: Prisma.DevCoinEntryUpdateManyWithoutAuthorNestedInput
+  stickerCopies?: Prisma.StickerCopyUpdateManyWithoutOwnerNestedInput
+  stickerPackPurchases?: Prisma.StickerPackPurchaseUpdateManyWithoutStudentNestedInput
+  stickerListings?: Prisma.StickerListingUpdateManyWithoutSellerNestedInput
+  stickerPurchases?: Prisma.StickerListingUpdateManyWithoutBuyerNestedInput
+  stickerTradesSold?: Prisma.StickerTradeUpdateManyWithoutSellerNestedInput
+  stickerTradesBought?: Prisma.StickerTradeUpdateManyWithoutBuyerNestedInput
+  stickerDonationsSent?: Prisma.StickerDonationUpdateManyWithoutSenderNestedInput
+  stickerDonationsReceived?: Prisma.StickerDonationUpdateManyWithoutRecipientNestedInput
+  collectionPurchaseRequests?: Prisma.TeacherCollectionPurchaseRequestUpdateManyWithoutTeacherNestedInput
+  collectionOffers?: Prisma.TeacherCollectionOfferUpdateManyWithoutStudentNestedInput
+  collectionPurchasesAsTeacher?: Prisma.TeacherCollectionPurchaseUpdateManyWithoutTeacherNestedInput
+  collectionPurchasesAsStudent?: Prisma.TeacherCollectionPurchaseUpdateManyWithoutStudentNestedInput
+  patentProgress?: Prisma.StudentPatentProgressUpdateOneWithoutStudentNestedInput
+  patentRewardClaims?: Prisma.PatentRewardClaimUpdateManyWithoutStudentNestedInput
+  treasuryEntriesAuthored?: Prisma.DevCoinTreasuryEntryUpdateManyWithoutAuthorNestedInput
+  devCoinTransfersSent?: Prisma.DevCoinTransferUpdateManyWithoutSenderNestedInput
+  devCoinTransfersReceived?: Prisma.DevCoinTransferUpdateManyWithoutRecipientNestedInput
+  ownedPongRooms?: Prisma.PongRoomUpdateManyWithoutOwnerNestedInput
+  wonPongRooms?: Prisma.PongRoomUpdateManyWithoutWinnerNestedInput
+  lostPongRooms?: Prisma.PongRoomUpdateManyWithoutLoserNestedInput
+  pongPlayers?: Prisma.PongPlayerUpdateManyWithoutStudentNestedInput
+  pongJoinRequests?: Prisma.PongJoinRequestUpdateManyWithoutStudentNestedInput
+  pongPoints?: Prisma.PongPointUpdateManyWithoutScorerNestedInput
+  ownedTicTacToeRooms?: Prisma.TicTacToeRoomUpdateManyWithoutOwnerNestedInput
+  guestTicTacToeRooms?: Prisma.TicTacToeRoomUpdateManyWithoutGuestNestedInput
+  wonTicTacToeRooms?: Prisma.TicTacToeRoomUpdateManyWithoutWinnerNestedInput
+  wonTicTacToeRounds?: Prisma.TicTacToeRoundUpdateManyWithoutWinnerNestedInput
+  ticTacToeSoloGames?: Prisma.TicTacToeSoloGameUpdateManyWithoutStudentNestedInput
+  sudokuGames?: Prisma.SudokuGameUpdateManyWithoutStudentNestedInput
+  ownedLudoRooms?: Prisma.LudoRoomUpdateManyWithoutOwnerNestedInput
+  ludoPlayers?: Prisma.LudoPlayerUpdateManyWithoutStudentNestedInput
+  sentLudoInvitations?: Prisma.LudoInvitationUpdateManyWithoutInviterNestedInput
+  receivedLudoInvitations?: Prisma.LudoInvitationUpdateManyWithoutInviteeNestedInput
+  ludoBlocksCreated?: Prisma.LudoInvitationBlockUpdateManyWithoutBlockerNestedInput
+  ludoBlocksReceived?: Prisma.LudoInvitationBlockUpdateManyWithoutBlockedNestedInput
+  createdXpGrantCodes?: Prisma.XpGrantCodeUpdateManyWithoutCreatedByNestedInput
+  xpGrantRedemptions?: Prisma.XpGrantRedemptionUpdateManyWithoutStudentNestedInput
+  ownedBattleshipRooms?: Prisma.BattleshipRoomUpdateManyWithoutOwnerNestedInput
+  guestBattleshipRooms?: Prisma.BattleshipRoomUpdateManyWithoutGuestNestedInput
+  battleshipTurns?: Prisma.BattleshipRoomUpdateManyWithoutCurrentTurnNestedInput
+  wonBattleshipRooms?: Prisma.BattleshipRoomUpdateManyWithoutWinnerNestedInput
+  lostBattleshipRooms?: Prisma.BattleshipRoomUpdateManyWithoutLoserNestedInput
+  battleshipBoards?: Prisma.BattleshipBoardUpdateManyWithoutStudentNestedInput
+  battleshipShotsFired?: Prisma.BattleshipShotUpdateManyWithoutAttackerNestedInput
+  battleshipShotsReceived?: Prisma.BattleshipShotUpdateManyWithoutDefenderNestedInput
+  investmentPositions?: Prisma.InvestmentPositionUpdateManyWithoutStudentNestedInput
+  investmentTransactions?: Prisma.InvestmentTransactionUpdateManyWithoutStudentNestedInput
+  investmentReserveEntries?: Prisma.InvestmentReserveEntryUpdateManyWithoutAuthorNestedInput
+  complaintsFiled?: Prisma.StudentComplaintUpdateManyWithoutReporterNestedInput
+  complaintsReceived?: Prisma.StudentComplaintUpdateManyWithoutTargetNestedInput
+  complaintsRevoked?: Prisma.StudentComplaintUpdateManyWithoutRevokedByNestedInput
+  brexChats?: Prisma.BrexChatUpdateManyWithoutStudentNestedInput
+  brexRuns?: Prisma.BrexRunUpdateManyWithoutStudentNestedInput
+  brexTokenAccounts?: Prisma.BrexTokenAccountUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMakerQuizEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  xp?: Prisma.IntFieldUpdateOperationsInput | number
+  devCoins?: Prisma.IntFieldUpdateOperationsInput | number
+  accessCode?: Prisma.StringFieldUpdateOperationsInput | string
+  originSchoolClass?: Prisma.NullableEnumSchoolClassFieldUpdateOperationsInput | $Enums.SchoolClass | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  profileAvatar?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
   authoredXp?: Prisma.XpEntryUncheckedUpdateManyWithoutAuthorNestedInput
@@ -12469,6 +13535,8 @@ export type UserCreateWithoutLessonParticipationsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -12566,6 +13634,8 @@ export type UserUncheckedCreateWithoutLessonParticipationsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -12679,6 +13749,8 @@ export type UserUpdateWithoutLessonParticipationsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -12776,6 +13848,8 @@ export type UserUncheckedUpdateWithoutLessonParticipationsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -12873,6 +13947,8 @@ export type UserCreateWithoutAttendancesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
   authoredXp?: Prisma.XpEntryCreateNestedManyWithoutAuthorInput
@@ -12970,6 +14046,8 @@ export type UserUncheckedCreateWithoutAttendancesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
   authoredXp?: Prisma.XpEntryUncheckedCreateNestedManyWithoutAuthorInput
@@ -13083,6 +14161,8 @@ export type UserUpdateWithoutAttendancesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
   authoredXp?: Prisma.XpEntryUpdateManyWithoutAuthorNestedInput
@@ -13180,6 +14260,8 @@ export type UserUncheckedUpdateWithoutAttendancesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
   authoredXp?: Prisma.XpEntryUncheckedUpdateManyWithoutAuthorNestedInput
@@ -13277,6 +14359,8 @@ export type UserCreateWithoutComplaintsFiledInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -13374,6 +14458,8 @@ export type UserUncheckedCreateWithoutComplaintsFiledInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -13476,6 +14562,8 @@ export type UserCreateWithoutComplaintsReceivedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -13573,6 +14661,8 @@ export type UserUncheckedCreateWithoutComplaintsReceivedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -13675,6 +14765,8 @@ export type UserCreateWithoutComplaintsRevokedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -13772,6 +14864,8 @@ export type UserUncheckedCreateWithoutComplaintsRevokedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -13885,6 +14979,8 @@ export type UserUpdateWithoutComplaintsFiledInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -13982,6 +15078,8 @@ export type UserUncheckedUpdateWithoutComplaintsFiledInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -14090,6 +15188,8 @@ export type UserUpdateWithoutComplaintsReceivedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -14187,6 +15287,8 @@ export type UserUncheckedUpdateWithoutComplaintsReceivedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -14295,6 +15397,8 @@ export type UserUpdateWithoutComplaintsRevokedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -14392,6 +15496,8 @@ export type UserUncheckedUpdateWithoutComplaintsRevokedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -14489,6 +15595,8 @@ export type UserCreateWithoutXpEntriesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   authoredXp?: Prisma.XpEntryCreateNestedManyWithoutAuthorInput
@@ -14586,6 +15694,8 @@ export type UserUncheckedCreateWithoutXpEntriesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   authoredXp?: Prisma.XpEntryUncheckedCreateNestedManyWithoutAuthorInput
@@ -14688,6 +15798,8 @@ export type UserCreateWithoutAuthoredXpInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -14785,6 +15897,8 @@ export type UserUncheckedCreateWithoutAuthoredXpInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -14898,6 +16012,8 @@ export type UserUpdateWithoutXpEntriesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   authoredXp?: Prisma.XpEntryUpdateManyWithoutAuthorNestedInput
@@ -14995,6 +16111,8 @@ export type UserUncheckedUpdateWithoutXpEntriesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   authoredXp?: Prisma.XpEntryUncheckedUpdateManyWithoutAuthorNestedInput
@@ -15103,6 +16221,8 @@ export type UserUpdateWithoutAuthoredXpInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -15200,6 +16320,8 @@ export type UserUncheckedUpdateWithoutAuthoredXpInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -15297,6 +16419,8 @@ export type UserCreateWithoutCreatedXpGrantCodesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -15394,6 +16518,8 @@ export type UserUncheckedCreateWithoutCreatedXpGrantCodesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -15507,6 +16633,8 @@ export type UserUpdateWithoutCreatedXpGrantCodesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -15604,6 +16732,8 @@ export type UserUncheckedUpdateWithoutCreatedXpGrantCodesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -15701,6 +16831,8 @@ export type UserCreateWithoutXpGrantRedemptionsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -15798,6 +16930,8 @@ export type UserUncheckedCreateWithoutXpGrantRedemptionsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -15911,6 +17045,8 @@ export type UserUpdateWithoutXpGrantRedemptionsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -16008,6 +17144,8 @@ export type UserUncheckedUpdateWithoutXpGrantRedemptionsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -16105,6 +17243,8 @@ export type UserCreateWithoutBehaviorsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -16202,6 +17342,8 @@ export type UserUncheckedCreateWithoutBehaviorsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -16304,6 +17446,8 @@ export type UserCreateWithoutRatedBehaviorsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -16401,6 +17545,8 @@ export type UserUncheckedCreateWithoutRatedBehaviorsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -16514,6 +17660,8 @@ export type UserUpdateWithoutBehaviorsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -16611,6 +17759,8 @@ export type UserUncheckedUpdateWithoutBehaviorsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -16719,6 +17869,8 @@ export type UserUpdateWithoutRatedBehaviorsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -16816,6 +17968,8 @@ export type UserUncheckedUpdateWithoutRatedBehaviorsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -16913,6 +18067,8 @@ export type UserCreateWithoutCleanupsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -17010,6 +18166,8 @@ export type UserUncheckedCreateWithoutCleanupsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -17112,6 +18270,8 @@ export type UserCreateWithoutConfirmedCleanupsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -17209,6 +18369,8 @@ export type UserUncheckedCreateWithoutConfirmedCleanupsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -17322,6 +18484,8 @@ export type UserUpdateWithoutCleanupsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -17419,6 +18583,8 @@ export type UserUncheckedUpdateWithoutCleanupsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -17527,6 +18693,8 @@ export type UserUpdateWithoutConfirmedCleanupsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -17624,6 +18792,8 @@ export type UserUncheckedUpdateWithoutConfirmedCleanupsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -17721,6 +18891,8 @@ export type UserCreateWithoutBrexChatsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -17818,6 +18990,8 @@ export type UserUncheckedCreateWithoutBrexChatsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -17931,6 +19105,8 @@ export type UserUpdateWithoutBrexChatsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -18028,6 +19204,8 @@ export type UserUncheckedUpdateWithoutBrexChatsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -18125,6 +19303,8 @@ export type UserCreateWithoutBrexRunsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -18222,6 +19402,8 @@ export type UserUncheckedCreateWithoutBrexRunsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -18335,6 +19517,8 @@ export type UserUpdateWithoutBrexRunsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -18432,6 +19616,8 @@ export type UserUncheckedUpdateWithoutBrexRunsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -18529,6 +19715,8 @@ export type UserCreateWithoutBrexTokenAccountsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -18626,6 +19814,8 @@ export type UserUncheckedCreateWithoutBrexTokenAccountsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -18739,6 +19929,8 @@ export type UserUpdateWithoutBrexTokenAccountsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -18836,6 +20028,8 @@ export type UserUncheckedUpdateWithoutBrexTokenAccountsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -18933,6 +20127,8 @@ export type UserCreateWithoutAuthoredActivitiesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -19030,6 +20226,8 @@ export type UserUncheckedCreateWithoutAuthoredActivitiesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -19143,6 +20341,8 @@ export type UserUpdateWithoutAuthoredActivitiesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -19240,6 +20440,8 @@ export type UserUncheckedUpdateWithoutAuthoredActivitiesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -19337,6 +20539,8 @@ export type UserCreateWithoutAuthoredNotificationsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -19434,6 +20638,8 @@ export type UserUncheckedCreateWithoutAuthoredNotificationsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -19547,6 +20753,8 @@ export type UserUpdateWithoutAuthoredNotificationsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -19644,6 +20852,8 @@ export type UserUncheckedUpdateWithoutAuthoredNotificationsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -19741,6 +20951,8 @@ export type UserCreateWithoutNotificationReceiptsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -19838,6 +21050,8 @@ export type UserUncheckedCreateWithoutNotificationReceiptsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -19951,6 +21165,8 @@ export type UserUpdateWithoutNotificationReceiptsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -20048,6 +21264,8 @@ export type UserUncheckedUpdateWithoutNotificationReceiptsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -20145,6 +21363,8 @@ export type UserCreateWithoutActivityRecipientsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -20242,6 +21462,8 @@ export type UserUncheckedCreateWithoutActivityRecipientsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -20355,6 +21577,8 @@ export type UserUpdateWithoutActivityRecipientsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -20452,6 +21676,8 @@ export type UserUncheckedUpdateWithoutActivityRecipientsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -20549,6 +21775,8 @@ export type UserCreateWithoutActivitySubmissionsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -20646,6 +21874,8 @@ export type UserUncheckedCreateWithoutActivitySubmissionsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -20759,6 +21989,8 @@ export type UserUpdateWithoutActivitySubmissionsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -20856,6 +22088,8 @@ export type UserUncheckedUpdateWithoutActivitySubmissionsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -20953,6 +22187,8 @@ export type UserCreateWithoutActivityAnswersInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -21050,6 +22286,8 @@ export type UserUncheckedCreateWithoutActivityAnswersInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -21163,6 +22401,8 @@ export type UserUpdateWithoutActivityAnswersInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -21260,6 +22500,8 @@ export type UserUncheckedUpdateWithoutActivityAnswersInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -21357,6 +22599,8 @@ export type UserCreateWithoutActivityTeamMembershipsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -21454,6 +22698,8 @@ export type UserUncheckedCreateWithoutActivityTeamMembershipsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -21567,6 +22813,8 @@ export type UserUpdateWithoutActivityTeamMembershipsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -21664,6 +22912,8 @@ export type UserUncheckedUpdateWithoutActivityTeamMembershipsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -21761,6 +23011,8 @@ export type UserCreateWithoutActivityAwardsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -21858,6 +23110,8 @@ export type UserUncheckedCreateWithoutActivityAwardsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -21971,6 +23225,8 @@ export type UserUpdateWithoutActivityAwardsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -22068,6 +23324,8 @@ export type UserUncheckedUpdateWithoutActivityAwardsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -22165,6 +23423,8 @@ export type UserCreateWithoutAuditActionsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -22262,6 +23522,8 @@ export type UserUncheckedCreateWithoutAuditActionsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -22364,6 +23626,8 @@ export type UserCreateWithoutAuditTargetsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -22461,6 +23725,8 @@ export type UserUncheckedCreateWithoutAuditTargetsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -22574,6 +23840,8 @@ export type UserUpdateWithoutAuditActionsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -22671,6 +23939,8 @@ export type UserUncheckedUpdateWithoutAuditActionsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -22779,6 +24049,8 @@ export type UserUpdateWithoutAuditTargetsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -22876,6 +24148,8 @@ export type UserUncheckedUpdateWithoutAuditTargetsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -22973,6 +24247,8 @@ export type UserCreateWithoutOwnedPongRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -23070,6 +24346,8 @@ export type UserUncheckedCreateWithoutOwnedPongRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -23172,6 +24450,8 @@ export type UserCreateWithoutWonPongRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -23269,6 +24549,8 @@ export type UserUncheckedCreateWithoutWonPongRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -23371,6 +24653,8 @@ export type UserCreateWithoutLostPongRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -23468,6 +24752,8 @@ export type UserUncheckedCreateWithoutLostPongRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -23581,6 +24867,8 @@ export type UserUpdateWithoutOwnedPongRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -23678,6 +24966,8 @@ export type UserUncheckedUpdateWithoutOwnedPongRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -23786,6 +25076,8 @@ export type UserUpdateWithoutWonPongRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -23883,6 +25175,8 @@ export type UserUncheckedUpdateWithoutWonPongRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -23991,6 +25285,8 @@ export type UserUpdateWithoutLostPongRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -24088,6 +25384,8 @@ export type UserUncheckedUpdateWithoutLostPongRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -24185,6 +25483,8 @@ export type UserCreateWithoutPongPlayersInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -24282,6 +25582,8 @@ export type UserUncheckedCreateWithoutPongPlayersInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -24395,6 +25697,8 @@ export type UserUpdateWithoutPongPlayersInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -24492,6 +25796,8 @@ export type UserUncheckedUpdateWithoutPongPlayersInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -24589,6 +25895,8 @@ export type UserCreateWithoutPongJoinRequestsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -24686,6 +25994,8 @@ export type UserUncheckedCreateWithoutPongJoinRequestsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -24799,6 +26109,8 @@ export type UserUpdateWithoutPongJoinRequestsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -24896,6 +26208,8 @@ export type UserUncheckedUpdateWithoutPongJoinRequestsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -24993,6 +26307,8 @@ export type UserCreateWithoutPongPointsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -25090,6 +26406,8 @@ export type UserUncheckedCreateWithoutPongPointsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -25203,6 +26521,8 @@ export type UserUpdateWithoutPongPointsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -25300,6 +26620,8 @@ export type UserUncheckedUpdateWithoutPongPointsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -25397,6 +26719,8 @@ export type UserCreateWithoutOwnedTicTacToeRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -25494,6 +26818,8 @@ export type UserUncheckedCreateWithoutOwnedTicTacToeRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -25596,6 +26922,8 @@ export type UserCreateWithoutGuestTicTacToeRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -25693,6 +27021,8 @@ export type UserUncheckedCreateWithoutGuestTicTacToeRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -25795,6 +27125,8 @@ export type UserCreateWithoutWonTicTacToeRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -25892,6 +27224,8 @@ export type UserUncheckedCreateWithoutWonTicTacToeRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -26005,6 +27339,8 @@ export type UserUpdateWithoutOwnedTicTacToeRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -26102,6 +27438,8 @@ export type UserUncheckedUpdateWithoutOwnedTicTacToeRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -26210,6 +27548,8 @@ export type UserUpdateWithoutGuestTicTacToeRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -26307,6 +27647,8 @@ export type UserUncheckedUpdateWithoutGuestTicTacToeRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -26415,6 +27757,8 @@ export type UserUpdateWithoutWonTicTacToeRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -26512,6 +27856,8 @@ export type UserUncheckedUpdateWithoutWonTicTacToeRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -26609,6 +27955,8 @@ export type UserCreateWithoutWonTicTacToeRoundsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -26706,6 +28054,8 @@ export type UserUncheckedCreateWithoutWonTicTacToeRoundsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -26819,6 +28169,8 @@ export type UserUpdateWithoutWonTicTacToeRoundsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -26916,6 +28268,8 @@ export type UserUncheckedUpdateWithoutWonTicTacToeRoundsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -27013,6 +28367,8 @@ export type UserCreateWithoutTicTacToeSoloGamesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -27110,6 +28466,8 @@ export type UserUncheckedCreateWithoutTicTacToeSoloGamesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -27223,6 +28581,8 @@ export type UserUpdateWithoutTicTacToeSoloGamesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -27320,6 +28680,8 @@ export type UserUncheckedUpdateWithoutTicTacToeSoloGamesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -27417,6 +28779,8 @@ export type UserCreateWithoutOwnedBattleshipRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -27514,6 +28878,8 @@ export type UserUncheckedCreateWithoutOwnedBattleshipRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -27616,6 +28982,8 @@ export type UserCreateWithoutGuestBattleshipRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -27713,6 +29081,8 @@ export type UserUncheckedCreateWithoutGuestBattleshipRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -27815,6 +29185,8 @@ export type UserCreateWithoutBattleshipTurnsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -27912,6 +29284,8 @@ export type UserUncheckedCreateWithoutBattleshipTurnsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -28014,6 +29388,8 @@ export type UserCreateWithoutWonBattleshipRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -28111,6 +29487,8 @@ export type UserUncheckedCreateWithoutWonBattleshipRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -28213,6 +29591,8 @@ export type UserCreateWithoutLostBattleshipRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -28310,6 +29690,8 @@ export type UserUncheckedCreateWithoutLostBattleshipRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -28423,6 +29805,8 @@ export type UserUpdateWithoutOwnedBattleshipRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -28520,6 +29904,8 @@ export type UserUncheckedUpdateWithoutOwnedBattleshipRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -28628,6 +30014,8 @@ export type UserUpdateWithoutGuestBattleshipRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -28725,6 +30113,8 @@ export type UserUncheckedUpdateWithoutGuestBattleshipRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -28833,6 +30223,8 @@ export type UserUpdateWithoutBattleshipTurnsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -28930,6 +30322,8 @@ export type UserUncheckedUpdateWithoutBattleshipTurnsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -29038,6 +30432,8 @@ export type UserUpdateWithoutWonBattleshipRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -29135,6 +30531,8 @@ export type UserUncheckedUpdateWithoutWonBattleshipRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -29243,6 +30641,8 @@ export type UserUpdateWithoutLostBattleshipRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -29340,6 +30740,8 @@ export type UserUncheckedUpdateWithoutLostBattleshipRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -29437,6 +30839,8 @@ export type UserCreateWithoutBattleshipBoardsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -29534,6 +30938,8 @@ export type UserUncheckedCreateWithoutBattleshipBoardsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -29647,6 +31053,8 @@ export type UserUpdateWithoutBattleshipBoardsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -29744,6 +31152,8 @@ export type UserUncheckedUpdateWithoutBattleshipBoardsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -29841,6 +31251,8 @@ export type UserCreateWithoutBattleshipShotsFiredInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -29938,6 +31350,8 @@ export type UserUncheckedCreateWithoutBattleshipShotsFiredInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -30040,6 +31454,8 @@ export type UserCreateWithoutBattleshipShotsReceivedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -30137,6 +31553,8 @@ export type UserUncheckedCreateWithoutBattleshipShotsReceivedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -30250,6 +31668,8 @@ export type UserUpdateWithoutBattleshipShotsFiredInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -30347,6 +31767,8 @@ export type UserUncheckedUpdateWithoutBattleshipShotsFiredInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -30455,6 +31877,8 @@ export type UserUpdateWithoutBattleshipShotsReceivedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -30552,6 +31976,8 @@ export type UserUncheckedUpdateWithoutBattleshipShotsReceivedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -30649,6 +32075,8 @@ export type UserCreateWithoutSudokuGamesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -30746,6 +32174,8 @@ export type UserUncheckedCreateWithoutSudokuGamesInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -30859,6 +32289,8 @@ export type UserUpdateWithoutSudokuGamesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -30956,6 +32388,8 @@ export type UserUncheckedUpdateWithoutSudokuGamesInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -31053,6 +32487,8 @@ export type UserCreateWithoutOwnedLudoRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -31150,6 +32586,8 @@ export type UserUncheckedCreateWithoutOwnedLudoRoomsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -31263,6 +32701,8 @@ export type UserUpdateWithoutOwnedLudoRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -31360,6 +32800,8 @@ export type UserUncheckedUpdateWithoutOwnedLudoRoomsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -31457,6 +32899,8 @@ export type UserCreateWithoutLudoPlayersInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -31554,6 +32998,8 @@ export type UserUncheckedCreateWithoutLudoPlayersInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -31667,6 +33113,8 @@ export type UserUpdateWithoutLudoPlayersInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -31764,6 +33212,8 @@ export type UserUncheckedUpdateWithoutLudoPlayersInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -31861,6 +33311,8 @@ export type UserCreateWithoutSentLudoInvitationsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -31958,6 +33410,8 @@ export type UserUncheckedCreateWithoutSentLudoInvitationsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -32060,6 +33514,8 @@ export type UserCreateWithoutReceivedLudoInvitationsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -32157,6 +33613,8 @@ export type UserUncheckedCreateWithoutReceivedLudoInvitationsInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -32270,6 +33728,8 @@ export type UserUpdateWithoutSentLudoInvitationsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -32367,6 +33827,8 @@ export type UserUncheckedUpdateWithoutSentLudoInvitationsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -32475,6 +33937,8 @@ export type UserUpdateWithoutReceivedLudoInvitationsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -32572,6 +34036,8 @@ export type UserUncheckedUpdateWithoutReceivedLudoInvitationsInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -32669,6 +34135,8 @@ export type UserCreateWithoutLudoBlocksCreatedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -32766,6 +34234,8 @@ export type UserUncheckedCreateWithoutLudoBlocksCreatedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -32868,6 +34338,8 @@ export type UserCreateWithoutLudoBlocksReceivedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutStudentInput
@@ -32965,6 +34437,8 @@ export type UserUncheckedCreateWithoutLudoBlocksReceivedInput = {
   deactivatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedCreateNestedManyWithoutStudentInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutTeacherInput
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutTeacherInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutStudentInput
@@ -33078,6 +34552,8 @@ export type UserUpdateWithoutLudoBlocksCreatedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -33175,6 +34651,8 @@ export type UserUncheckedUpdateWithoutLudoBlocksCreatedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -33283,6 +34761,8 @@ export type UserUpdateWithoutLudoBlocksReceivedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUpdateManyWithoutStudentNestedInput
@@ -33380,6 +34860,8 @@ export type UserUncheckedUpdateWithoutLudoBlocksReceivedInput = {
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerQuizEntries?: Prisma.MakerQuizMemberUncheckedUpdateManyWithoutStudentNestedInput
+  authoredMakerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutTeacherNestedInput
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutTeacherNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutStudentNestedInput
@@ -33464,6 +34946,8 @@ export type UserUncheckedUpdateWithoutLudoBlocksReceivedInput = {
  */
 
 export type UserCountOutputType = {
+  makerQuizEntries: number
+  authoredMakerQuizzes: number
   lessons: number
   attendances: number
   xpEntries: number
@@ -33543,6 +35027,8 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  makerQuizEntries?: boolean | UserCountOutputTypeCountMakerQuizEntriesArgs
+  authoredMakerQuizzes?: boolean | UserCountOutputTypeCountAuthoredMakerQuizzesArgs
   lessons?: boolean | UserCountOutputTypeCountLessonsArgs
   attendances?: boolean | UserCountOutputTypeCountAttendancesArgs
   xpEntries?: boolean | UserCountOutputTypeCountXpEntriesArgs
@@ -33629,6 +35115,20 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMakerQuizEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MakerQuizMemberWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuthoredMakerQuizzesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MakerQuizWhereInput
 }
 
 /**
@@ -34183,6 +35683,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   deactivatedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  makerQuizEntries?: boolean | Prisma.User$makerQuizEntriesArgs<ExtArgs>
+  authoredMakerQuizzes?: boolean | Prisma.User$authoredMakerQuizzesArgs<ExtArgs>
   lessons?: boolean | Prisma.User$lessonsArgs<ExtArgs>
   attendances?: boolean | Prisma.User$attendancesArgs<ExtArgs>
   xpEntries?: boolean | Prisma.User$xpEntriesArgs<ExtArgs>
@@ -34328,6 +35830,8 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "passwordHash" | "xp" | "devCoins" | "accessCode" | "originSchoolClass" | "status" | "role" | "profileAvatar" | "sessionVersion" | "mustChangePassword" | "lastLoginAt" | "lastSeenAt" | "deactivatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  makerQuizEntries?: boolean | Prisma.User$makerQuizEntriesArgs<ExtArgs>
+  authoredMakerQuizzes?: boolean | Prisma.User$authoredMakerQuizzesArgs<ExtArgs>
   lessons?: boolean | Prisma.User$lessonsArgs<ExtArgs>
   attendances?: boolean | Prisma.User$attendancesArgs<ExtArgs>
   xpEntries?: boolean | Prisma.User$xpEntriesArgs<ExtArgs>
@@ -34413,6 +35917,8 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    makerQuizEntries: Prisma.$MakerQuizMemberPayload<ExtArgs>[]
+    authoredMakerQuizzes: Prisma.$MakerQuizPayload<ExtArgs>[]
     lessons: Prisma.$LessonPayload<ExtArgs>[]
     attendances: Prisma.$AttendancePayload<ExtArgs>[]
     xpEntries: Prisma.$XpEntryPayload<ExtArgs>[]
@@ -34904,6 +36410,8 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  makerQuizEntries<T extends Prisma.User$makerQuizEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$makerQuizEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MakerQuizMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  authoredMakerQuizzes<T extends Prisma.User$authoredMakerQuizzesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$authoredMakerQuizzesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MakerQuizPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lessons<T extends Prisma.User$lessonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$lessonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendances<T extends Prisma.User$attendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   xpEntries<T extends Prisma.User$xpEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$xpEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$XpEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -35418,6 +36926,54 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.makerQuizEntries
+ */
+export type User$makerQuizEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MakerQuizMember
+   */
+  select?: Prisma.MakerQuizMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MakerQuizMember
+   */
+  omit?: Prisma.MakerQuizMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MakerQuizMemberInclude<ExtArgs> | null
+  where?: Prisma.MakerQuizMemberWhereInput
+  orderBy?: Prisma.MakerQuizMemberOrderByWithRelationInput | Prisma.MakerQuizMemberOrderByWithRelationInput[]
+  cursor?: Prisma.MakerQuizMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MakerQuizMemberScalarFieldEnum | Prisma.MakerQuizMemberScalarFieldEnum[]
+}
+
+/**
+ * User.authoredMakerQuizzes
+ */
+export type User$authoredMakerQuizzesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MakerQuiz
+   */
+  select?: Prisma.MakerQuizSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MakerQuiz
+   */
+  omit?: Prisma.MakerQuizOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MakerQuizInclude<ExtArgs> | null
+  where?: Prisma.MakerQuizWhereInput
+  orderBy?: Prisma.MakerQuizOrderByWithRelationInput | Prisma.MakerQuizOrderByWithRelationInput[]
+  cursor?: Prisma.MakerQuizWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MakerQuizScalarFieldEnum | Prisma.MakerQuizScalarFieldEnum[]
 }
 
 /**

@@ -425,6 +425,11 @@ export const ModelName = {
   InvestmentReserveEntry: 'InvestmentReserveEntry',
   AccessCodeSequence: 'AccessCodeSequence',
   Lesson: 'Lesson',
+  MakerQuiz: 'MakerQuiz',
+  MakerQuizQuestion: 'MakerQuizQuestion',
+  MakerQuizTeam: 'MakerQuizTeam',
+  MakerQuizMember: 'MakerQuizMember',
+  MakerQuizAnswer: 'MakerQuizAnswer',
   LessonParticipant: 'LessonParticipant',
   Attendance: 'Attendance',
   StudentComplaint: 'StudentComplaint',
@@ -487,7 +492,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "profileAvatarPurchase" | "studentThemePurchase" | "devCoinEntry" | "devCoinTransfer" | "stickerCollection" | "sticker" | "stickerCopy" | "stickerPackPurchase" | "stickerListing" | "stickerTrade" | "stickerDonation" | "teacherCollectionPurchaseRequest" | "teacherCollectionOffer" | "teacherCollectionOfferCopy" | "teacherCollectionPurchase" | "patentLevel" | "studentPatentProgress" | "patentRewardClaim" | "devCoinTreasury" | "stickerMarketSetting" | "devCoinTreasuryEntry" | "investmentFund" | "investmentPosition" | "investmentTransaction" | "investmentReserveEntry" | "accessCodeSequence" | "lesson" | "lessonParticipant" | "attendance" | "studentComplaint" | "complaintCycle" | "xpEntry" | "xpGrantCode" | "xpGrantRedemption" | "behaviorRating" | "cleanupAssignment" | "appSetting" | "brexSetting" | "brexChat" | "brexMessage" | "brexRun" | "brexTokenAccount" | "activity" | "notification" | "notificationReceipt" | "activityRecipient" | "activityQuestion" | "activityOption" | "activitySubmission" | "activityAnswer" | "activityAnswerOption" | "activityTeam" | "activityTeamMember" | "activityAward" | "auditLog" | "rateLimitBucket" | "pongRoom" | "pongPlayer" | "pongJoinRequest" | "pongPoint" | "ticTacToeRoom" | "ticTacToeRound" | "ticTacToeSoloGame" | "ticTacToeSoloAction" | "battleshipRoom" | "battleshipBoard" | "battleshipShot" | "sudokuGame" | "sudokuAction" | "ludoRoom" | "ludoPlayer" | "ludoMove" | "ludoInvitation" | "ludoInvitationBlock"
+    modelProps: "user" | "profileAvatarPurchase" | "studentThemePurchase" | "devCoinEntry" | "devCoinTransfer" | "stickerCollection" | "sticker" | "stickerCopy" | "stickerPackPurchase" | "stickerListing" | "stickerTrade" | "stickerDonation" | "teacherCollectionPurchaseRequest" | "teacherCollectionOffer" | "teacherCollectionOfferCopy" | "teacherCollectionPurchase" | "patentLevel" | "studentPatentProgress" | "patentRewardClaim" | "devCoinTreasury" | "stickerMarketSetting" | "devCoinTreasuryEntry" | "investmentFund" | "investmentPosition" | "investmentTransaction" | "investmentReserveEntry" | "accessCodeSequence" | "lesson" | "makerQuiz" | "makerQuizQuestion" | "makerQuizTeam" | "makerQuizMember" | "makerQuizAnswer" | "lessonParticipant" | "attendance" | "studentComplaint" | "complaintCycle" | "xpEntry" | "xpGrantCode" | "xpGrantRedemption" | "behaviorRating" | "cleanupAssignment" | "appSetting" | "brexSetting" | "brexChat" | "brexMessage" | "brexRun" | "brexTokenAccount" | "activity" | "notification" | "notificationReceipt" | "activityRecipient" | "activityQuestion" | "activityOption" | "activitySubmission" | "activityAnswer" | "activityAnswerOption" | "activityTeam" | "activityTeamMember" | "activityAward" | "auditLog" | "rateLimitBucket" | "pongRoom" | "pongPlayer" | "pongJoinRequest" | "pongPoint" | "ticTacToeRoom" | "ticTacToeRound" | "ticTacToeSoloGame" | "ticTacToeSoloAction" | "battleshipRoom" | "battleshipBoard" | "battleshipShot" | "sudokuGame" | "sudokuAction" | "ludoRoom" | "ludoPlayer" | "ludoMove" | "ludoInvitation" | "ludoInvitationBlock"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2560,6 +2565,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.LessonCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.LessonCountAggregateOutputType> | number
+        }
+      }
+    }
+    MakerQuiz: {
+      payload: Prisma.$MakerQuizPayload<ExtArgs>
+      fields: Prisma.MakerQuizFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MakerQuizFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MakerQuizFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizPayload>
+        }
+        findFirst: {
+          args: Prisma.MakerQuizFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MakerQuizFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizPayload>
+        }
+        findMany: {
+          args: Prisma.MakerQuizFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizPayload>[]
+        }
+        create: {
+          args: Prisma.MakerQuizCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizPayload>
+        }
+        createMany: {
+          args: Prisma.MakerQuizCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MakerQuizCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizPayload>[]
+        }
+        delete: {
+          args: Prisma.MakerQuizDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizPayload>
+        }
+        update: {
+          args: Prisma.MakerQuizUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizPayload>
+        }
+        deleteMany: {
+          args: Prisma.MakerQuizDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MakerQuizUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MakerQuizUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizPayload>[]
+        }
+        upsert: {
+          args: Prisma.MakerQuizUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizPayload>
+        }
+        aggregate: {
+          args: Prisma.MakerQuizAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMakerQuiz>
+        }
+        groupBy: {
+          args: Prisma.MakerQuizGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MakerQuizGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MakerQuizCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MakerQuizCountAggregateOutputType> | number
+        }
+      }
+    }
+    MakerQuizQuestion: {
+      payload: Prisma.$MakerQuizQuestionPayload<ExtArgs>
+      fields: Prisma.MakerQuizQuestionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MakerQuizQuestionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizQuestionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MakerQuizQuestionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizQuestionPayload>
+        }
+        findFirst: {
+          args: Prisma.MakerQuizQuestionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizQuestionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MakerQuizQuestionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizQuestionPayload>
+        }
+        findMany: {
+          args: Prisma.MakerQuizQuestionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizQuestionPayload>[]
+        }
+        create: {
+          args: Prisma.MakerQuizQuestionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizQuestionPayload>
+        }
+        createMany: {
+          args: Prisma.MakerQuizQuestionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MakerQuizQuestionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizQuestionPayload>[]
+        }
+        delete: {
+          args: Prisma.MakerQuizQuestionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizQuestionPayload>
+        }
+        update: {
+          args: Prisma.MakerQuizQuestionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizQuestionPayload>
+        }
+        deleteMany: {
+          args: Prisma.MakerQuizQuestionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MakerQuizQuestionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MakerQuizQuestionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizQuestionPayload>[]
+        }
+        upsert: {
+          args: Prisma.MakerQuizQuestionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizQuestionPayload>
+        }
+        aggregate: {
+          args: Prisma.MakerQuizQuestionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMakerQuizQuestion>
+        }
+        groupBy: {
+          args: Prisma.MakerQuizQuestionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MakerQuizQuestionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MakerQuizQuestionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MakerQuizQuestionCountAggregateOutputType> | number
+        }
+      }
+    }
+    MakerQuizTeam: {
+      payload: Prisma.$MakerQuizTeamPayload<ExtArgs>
+      fields: Prisma.MakerQuizTeamFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MakerQuizTeamFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizTeamPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MakerQuizTeamFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizTeamPayload>
+        }
+        findFirst: {
+          args: Prisma.MakerQuizTeamFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizTeamPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MakerQuizTeamFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizTeamPayload>
+        }
+        findMany: {
+          args: Prisma.MakerQuizTeamFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizTeamPayload>[]
+        }
+        create: {
+          args: Prisma.MakerQuizTeamCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizTeamPayload>
+        }
+        createMany: {
+          args: Prisma.MakerQuizTeamCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MakerQuizTeamCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizTeamPayload>[]
+        }
+        delete: {
+          args: Prisma.MakerQuizTeamDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizTeamPayload>
+        }
+        update: {
+          args: Prisma.MakerQuizTeamUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizTeamPayload>
+        }
+        deleteMany: {
+          args: Prisma.MakerQuizTeamDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MakerQuizTeamUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MakerQuizTeamUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizTeamPayload>[]
+        }
+        upsert: {
+          args: Prisma.MakerQuizTeamUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizTeamPayload>
+        }
+        aggregate: {
+          args: Prisma.MakerQuizTeamAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMakerQuizTeam>
+        }
+        groupBy: {
+          args: Prisma.MakerQuizTeamGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MakerQuizTeamGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MakerQuizTeamCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MakerQuizTeamCountAggregateOutputType> | number
+        }
+      }
+    }
+    MakerQuizMember: {
+      payload: Prisma.$MakerQuizMemberPayload<ExtArgs>
+      fields: Prisma.MakerQuizMemberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MakerQuizMemberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizMemberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MakerQuizMemberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizMemberPayload>
+        }
+        findFirst: {
+          args: Prisma.MakerQuizMemberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizMemberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MakerQuizMemberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizMemberPayload>
+        }
+        findMany: {
+          args: Prisma.MakerQuizMemberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizMemberPayload>[]
+        }
+        create: {
+          args: Prisma.MakerQuizMemberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizMemberPayload>
+        }
+        createMany: {
+          args: Prisma.MakerQuizMemberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MakerQuizMemberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizMemberPayload>[]
+        }
+        delete: {
+          args: Prisma.MakerQuizMemberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizMemberPayload>
+        }
+        update: {
+          args: Prisma.MakerQuizMemberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizMemberPayload>
+        }
+        deleteMany: {
+          args: Prisma.MakerQuizMemberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MakerQuizMemberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MakerQuizMemberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizMemberPayload>[]
+        }
+        upsert: {
+          args: Prisma.MakerQuizMemberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizMemberPayload>
+        }
+        aggregate: {
+          args: Prisma.MakerQuizMemberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMakerQuizMember>
+        }
+        groupBy: {
+          args: Prisma.MakerQuizMemberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MakerQuizMemberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MakerQuizMemberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MakerQuizMemberCountAggregateOutputType> | number
+        }
+      }
+    }
+    MakerQuizAnswer: {
+      payload: Prisma.$MakerQuizAnswerPayload<ExtArgs>
+      fields: Prisma.MakerQuizAnswerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MakerQuizAnswerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizAnswerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MakerQuizAnswerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizAnswerPayload>
+        }
+        findFirst: {
+          args: Prisma.MakerQuizAnswerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizAnswerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MakerQuizAnswerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizAnswerPayload>
+        }
+        findMany: {
+          args: Prisma.MakerQuizAnswerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizAnswerPayload>[]
+        }
+        create: {
+          args: Prisma.MakerQuizAnswerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizAnswerPayload>
+        }
+        createMany: {
+          args: Prisma.MakerQuizAnswerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MakerQuizAnswerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizAnswerPayload>[]
+        }
+        delete: {
+          args: Prisma.MakerQuizAnswerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizAnswerPayload>
+        }
+        update: {
+          args: Prisma.MakerQuizAnswerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizAnswerPayload>
+        }
+        deleteMany: {
+          args: Prisma.MakerQuizAnswerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MakerQuizAnswerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MakerQuizAnswerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizAnswerPayload>[]
+        }
+        upsert: {
+          args: Prisma.MakerQuizAnswerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MakerQuizAnswerPayload>
+        }
+        aggregate: {
+          args: Prisma.MakerQuizAnswerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMakerQuizAnswer>
+        }
+        groupBy: {
+          args: Prisma.MakerQuizAnswerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MakerQuizAnswerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MakerQuizAnswerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MakerQuizAnswerCountAggregateOutputType> | number
         }
       }
     }
@@ -6474,6 +6849,80 @@ export const LessonScalarFieldEnum = {
 export type LessonScalarFieldEnum = (typeof LessonScalarFieldEnum)[keyof typeof LessonScalarFieldEnum]
 
 
+export const MakerQuizScalarFieldEnum = {
+  id: 'id',
+  teacherId: 'teacherId',
+  lessonId: 'lessonId',
+  title: 'title',
+  mode: 'mode',
+  status: 'status',
+  code: 'code',
+  currentIndex: 'currentIndex',
+  phase: 'phase',
+  questionStartedAt: 'questionStartedAt',
+  remainingMs: 'remainingMs',
+  createdAt: 'createdAt',
+  finishedAt: 'finishedAt'
+} as const
+
+export type MakerQuizScalarFieldEnum = (typeof MakerQuizScalarFieldEnum)[keyof typeof MakerQuizScalarFieldEnum]
+
+
+export const MakerQuizQuestionScalarFieldEnum = {
+  id: 'id',
+  quizId: 'quizId',
+  position: 'position',
+  theme: 'theme',
+  prompt: 'prompt',
+  type: 'type',
+  options: 'options',
+  correctIndex: 'correctIndex',
+  basePoints: 'basePoints',
+  speedPoints: 'speedPoints',
+  durationSec: 'durationSec'
+} as const
+
+export type MakerQuizQuestionScalarFieldEnum = (typeof MakerQuizQuestionScalarFieldEnum)[keyof typeof MakerQuizQuestionScalarFieldEnum]
+
+
+export const MakerQuizTeamScalarFieldEnum = {
+  id: 'id',
+  quizId: 'quizId',
+  status: 'status',
+  points: 'points',
+  eliminatedAt: 'eliminatedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type MakerQuizTeamScalarFieldEnum = (typeof MakerQuizTeamScalarFieldEnum)[keyof typeof MakerQuizTeamScalarFieldEnum]
+
+
+export const MakerQuizMemberScalarFieldEnum = {
+  id: 'id',
+  teamId: 'teamId',
+  quizId: 'quizId',
+  studentId: 'studentId',
+  nickname: 'nickname',
+  font: 'font',
+  character: 'character'
+} as const
+
+export type MakerQuizMemberScalarFieldEnum = (typeof MakerQuizMemberScalarFieldEnum)[keyof typeof MakerQuizMemberScalarFieldEnum]
+
+
+export const MakerQuizAnswerScalarFieldEnum = {
+  id: 'id',
+  questionId: 'questionId',
+  teamId: 'teamId',
+  choice: 'choice',
+  receivedAt: 'receivedAt',
+  elapsedMs: 'elapsedMs',
+  earnedPoints: 'earnedPoints'
+} as const
+
+export type MakerQuizAnswerScalarFieldEnum = (typeof MakerQuizAnswerScalarFieldEnum)[keyof typeof MakerQuizAnswerScalarFieldEnum]
+
+
 export const LessonParticipantScalarFieldEnum = {
   id: 'id',
   lessonId: 'lessonId',
@@ -7184,19 +7633,19 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -7560,6 +8009,20 @@ export type ListEnumLessonStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'AttendanceStatus'
  */
 export type EnumAttendanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AttendanceStatus'>
@@ -7724,20 +8187,6 @@ export type EnumAuditEventFieldRefInput<$PrismaModel> = FieldRefInputType<$Prism
  * Reference to a field of type 'AuditEvent[]'
  */
 export type ListEnumAuditEventFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditEvent[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -8199,6 +8648,11 @@ export type GlobalOmitConfig = {
   investmentReserveEntry?: Prisma.InvestmentReserveEntryOmit
   accessCodeSequence?: Prisma.AccessCodeSequenceOmit
   lesson?: Prisma.LessonOmit
+  makerQuiz?: Prisma.MakerQuizOmit
+  makerQuizQuestion?: Prisma.MakerQuizQuestionOmit
+  makerQuizTeam?: Prisma.MakerQuizTeamOmit
+  makerQuizMember?: Prisma.MakerQuizMemberOmit
+  makerQuizAnswer?: Prisma.MakerQuizAnswerOmit
   lessonParticipant?: Prisma.LessonParticipantOmit
   attendance?: Prisma.AttendanceOmit
   studentComplaint?: Prisma.StudentComplaintOmit

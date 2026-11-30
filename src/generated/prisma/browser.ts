@@ -158,6 +158,31 @@ export type AccessCodeSequence = Prisma.AccessCodeSequenceModel
  */
 export type Lesson = Prisma.LessonModel
 /**
+ * Model MakerQuiz
+ * 
+ */
+export type MakerQuiz = Prisma.MakerQuizModel
+/**
+ * Model MakerQuizQuestion
+ * 
+ */
+export type MakerQuizQuestion = Prisma.MakerQuizQuestionModel
+/**
+ * Model MakerQuizTeam
+ * 
+ */
+export type MakerQuizTeam = Prisma.MakerQuizTeamModel
+/**
+ * Model MakerQuizMember
+ * 
+ */
+export type MakerQuizMember = Prisma.MakerQuizMemberModel
+/**
+ * Model MakerQuizAnswer
+ * 
+ */
+export type MakerQuizAnswer = Prisma.MakerQuizAnswerModel
+/**
  * Model LessonParticipant
  * 
  */

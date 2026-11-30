@@ -574,14 +574,6 @@ export type EnumSubmissionStatusFieldUpdateOperationsInput = {
   set?: $Enums.SubmissionStatus
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type ActivitySubmissionCreateNestedOneWithoutAnswersInput = {
   create?: Prisma.XOR<Prisma.ActivitySubmissionCreateWithoutAnswersInput, Prisma.ActivitySubmissionUncheckedCreateWithoutAnswersInput>
   connectOrCreate?: Prisma.ActivitySubmissionCreateOrConnectWithoutAnswersInput

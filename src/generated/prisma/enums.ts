@@ -75,7 +75,8 @@ export const XpSource = {
   LUDO_FORFEIT: 'LUDO_FORFEIT',
   EXTERNAL_CODE: 'EXTERNAL_CODE',
   BATTLESHIP: 'BATTLESHIP',
-  INVESTMENT_FEE: 'INVESTMENT_FEE'
+  INVESTMENT_FEE: 'INVESTMENT_FEE',
+  MAKER_QUIZ: 'MAKER_QUIZ'
 } as const
 
 export type XpSource = (typeof XpSource)[keyof typeof XpSource]

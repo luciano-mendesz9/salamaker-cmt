@@ -79,6 +79,11 @@ export const ModelName = {
   InvestmentReserveEntry: 'InvestmentReserveEntry',
   AccessCodeSequence: 'AccessCodeSequence',
   Lesson: 'Lesson',
+  MakerQuiz: 'MakerQuiz',
+  MakerQuizQuestion: 'MakerQuizQuestion',
+  MakerQuizTeam: 'MakerQuizTeam',
+  MakerQuizMember: 'MakerQuizMember',
+  MakerQuizAnswer: 'MakerQuizAnswer',
   LessonParticipant: 'LessonParticipant',
   Attendance: 'Attendance',
   StudentComplaint: 'StudentComplaint',
@@ -536,6 +541,80 @@ export const LessonScalarFieldEnum = {
 } as const
 
 export type LessonScalarFieldEnum = (typeof LessonScalarFieldEnum)[keyof typeof LessonScalarFieldEnum]
+
+
+export const MakerQuizScalarFieldEnum = {
+  id: 'id',
+  teacherId: 'teacherId',
+  lessonId: 'lessonId',
+  title: 'title',
+  mode: 'mode',
+  status: 'status',
+  code: 'code',
+  currentIndex: 'currentIndex',
+  phase: 'phase',
+  questionStartedAt: 'questionStartedAt',
+  remainingMs: 'remainingMs',
+  createdAt: 'createdAt',
+  finishedAt: 'finishedAt'
+} as const
+
+export type MakerQuizScalarFieldEnum = (typeof MakerQuizScalarFieldEnum)[keyof typeof MakerQuizScalarFieldEnum]
+
+
+export const MakerQuizQuestionScalarFieldEnum = {
+  id: 'id',
+  quizId: 'quizId',
+  position: 'position',
+  theme: 'theme',
+  prompt: 'prompt',
+  type: 'type',
+  options: 'options',
+  correctIndex: 'correctIndex',
+  basePoints: 'basePoints',
+  speedPoints: 'speedPoints',
+  durationSec: 'durationSec'
+} as const
+
+export type MakerQuizQuestionScalarFieldEnum = (typeof MakerQuizQuestionScalarFieldEnum)[keyof typeof MakerQuizQuestionScalarFieldEnum]
+
+
+export const MakerQuizTeamScalarFieldEnum = {
+  id: 'id',
+  quizId: 'quizId',
+  status: 'status',
+  points: 'points',
+  eliminatedAt: 'eliminatedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type MakerQuizTeamScalarFieldEnum = (typeof MakerQuizTeamScalarFieldEnum)[keyof typeof MakerQuizTeamScalarFieldEnum]
+
+
+export const MakerQuizMemberScalarFieldEnum = {
+  id: 'id',
+  teamId: 'teamId',
+  quizId: 'quizId',
+  studentId: 'studentId',
+  nickname: 'nickname',
+  font: 'font',
+  character: 'character'
+} as const
+
+export type MakerQuizMemberScalarFieldEnum = (typeof MakerQuizMemberScalarFieldEnum)[keyof typeof MakerQuizMemberScalarFieldEnum]
+
+
+export const MakerQuizAnswerScalarFieldEnum = {
+  id: 'id',
+  questionId: 'questionId',
+  teamId: 'teamId',
+  choice: 'choice',
+  receivedAt: 'receivedAt',
+  elapsedMs: 'elapsedMs',
+  earnedPoints: 'earnedPoints'
+} as const
+
+export type MakerQuizAnswerScalarFieldEnum = (typeof MakerQuizAnswerScalarFieldEnum)[keyof typeof MakerQuizAnswerScalarFieldEnum]
 
 
 export const LessonParticipantScalarFieldEnum = {
@@ -1248,19 +1327,19 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

@@ -212,6 +212,7 @@ export type LessonWhereInput = {
   behaviors?: Prisma.BehaviorRatingListRelationFilter
   cleanups?: Prisma.CleanupAssignmentListRelationFilter
   participants?: Prisma.LessonParticipantListRelationFilter
+  makerQuizzes?: Prisma.MakerQuizListRelationFilter
   complaints?: Prisma.StudentComplaintListRelationFilter
 }
 
@@ -230,6 +231,7 @@ export type LessonOrderByWithRelationInput = {
   behaviors?: Prisma.BehaviorRatingOrderByRelationAggregateInput
   cleanups?: Prisma.CleanupAssignmentOrderByRelationAggregateInput
   participants?: Prisma.LessonParticipantOrderByRelationAggregateInput
+  makerQuizzes?: Prisma.MakerQuizOrderByRelationAggregateInput
   complaints?: Prisma.StudentComplaintOrderByRelationAggregateInput
 }
 
@@ -251,6 +253,7 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<{
   behaviors?: Prisma.BehaviorRatingListRelationFilter
   cleanups?: Prisma.CleanupAssignmentListRelationFilter
   participants?: Prisma.LessonParticipantListRelationFilter
+  makerQuizzes?: Prisma.MakerQuizListRelationFilter
   complaints?: Prisma.StudentComplaintListRelationFilter
 }, "id" | "openSlot">
 
@@ -296,6 +299,7 @@ export type LessonCreateInput = {
   behaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintCreateNestedManyWithoutLessonInput
 }
 
@@ -313,6 +317,7 @@ export type LessonUncheckedCreateInput = {
   behaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantUncheckedCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutLessonInput
 }
 
@@ -330,6 +335,7 @@ export type LessonUpdateInput = {
   behaviors?: Prisma.BehaviorRatingUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUpdateManyWithoutLessonNestedInput
 }
 
@@ -347,6 +353,7 @@ export type LessonUncheckedUpdateInput = {
   behaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUncheckedUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUncheckedUpdateManyWithoutLessonNestedInput
 }
 
@@ -481,6 +488,20 @@ export type EnumLessonStatusFieldUpdateOperationsInput = {
   set?: $Enums.LessonStatus
 }
 
+export type LessonCreateNestedOneWithoutMakerQuizzesInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutMakerQuizzesInput, Prisma.LessonUncheckedCreateWithoutMakerQuizzesInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutMakerQuizzesInput
+  connect?: Prisma.LessonWhereUniqueInput
+}
+
+export type LessonUpdateOneRequiredWithoutMakerQuizzesNestedInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutMakerQuizzesInput, Prisma.LessonUncheckedCreateWithoutMakerQuizzesInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutMakerQuizzesInput
+  upsert?: Prisma.LessonUpsertWithoutMakerQuizzesInput
+  connect?: Prisma.LessonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutMakerQuizzesInput, Prisma.LessonUpdateWithoutMakerQuizzesInput>, Prisma.LessonUncheckedUpdateWithoutMakerQuizzesInput>
+}
+
 export type LessonCreateNestedOneWithoutParticipantsInput = {
   create?: Prisma.XOR<Prisma.LessonCreateWithoutParticipantsInput, Prisma.LessonUncheckedCreateWithoutParticipantsInput>
   connectOrCreate?: Prisma.LessonCreateOrConnectWithoutParticipantsInput
@@ -580,6 +601,7 @@ export type LessonCreateWithoutTeacherInput = {
   behaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintCreateNestedManyWithoutLessonInput
 }
 
@@ -596,6 +618,7 @@ export type LessonUncheckedCreateWithoutTeacherInput = {
   behaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantUncheckedCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutLessonInput
 }
 
@@ -639,6 +662,90 @@ export type LessonScalarWhereInput = {
   closedAt?: Prisma.DateTimeNullableFilter<"Lesson"> | Date | string | null
 }
 
+export type LessonCreateWithoutMakerQuizzesInput = {
+  id?: string
+  title: string
+  status?: $Enums.LessonStatus
+  openSlot?: string | null
+  presenceCodeHash: string
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  teacher: Prisma.UserCreateNestedOneWithoutLessonsInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutLessonInput
+  xpEntries?: Prisma.XpEntryCreateNestedManyWithoutLessonInput
+  behaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutLessonInput
+  cleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutLessonInput
+  participants?: Prisma.LessonParticipantCreateNestedManyWithoutLessonInput
+  complaints?: Prisma.StudentComplaintCreateNestedManyWithoutLessonInput
+}
+
+export type LessonUncheckedCreateWithoutMakerQuizzesInput = {
+  id?: string
+  title: string
+  teacherId: string
+  status?: $Enums.LessonStatus
+  openSlot?: string | null
+  presenceCodeHash: string
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutLessonInput
+  xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutLessonInput
+  behaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutLessonInput
+  cleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutLessonInput
+  participants?: Prisma.LessonParticipantUncheckedCreateNestedManyWithoutLessonInput
+  complaints?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutLessonInput
+}
+
+export type LessonCreateOrConnectWithoutMakerQuizzesInput = {
+  where: Prisma.LessonWhereUniqueInput
+  create: Prisma.XOR<Prisma.LessonCreateWithoutMakerQuizzesInput, Prisma.LessonUncheckedCreateWithoutMakerQuizzesInput>
+}
+
+export type LessonUpsertWithoutMakerQuizzesInput = {
+  update: Prisma.XOR<Prisma.LessonUpdateWithoutMakerQuizzesInput, Prisma.LessonUncheckedUpdateWithoutMakerQuizzesInput>
+  create: Prisma.XOR<Prisma.LessonCreateWithoutMakerQuizzesInput, Prisma.LessonUncheckedCreateWithoutMakerQuizzesInput>
+  where?: Prisma.LessonWhereInput
+}
+
+export type LessonUpdateToOneWithWhereWithoutMakerQuizzesInput = {
+  where?: Prisma.LessonWhereInput
+  data: Prisma.XOR<Prisma.LessonUpdateWithoutMakerQuizzesInput, Prisma.LessonUncheckedUpdateWithoutMakerQuizzesInput>
+}
+
+export type LessonUpdateWithoutMakerQuizzesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLessonStatusFieldUpdateOperationsInput | $Enums.LessonStatus
+  openSlot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presenceCodeHash?: Prisma.StringFieldUpdateOperationsInput | string
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  teacher?: Prisma.UserUpdateOneRequiredWithoutLessonsNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutLessonNestedInput
+  xpEntries?: Prisma.XpEntryUpdateManyWithoutLessonNestedInput
+  behaviors?: Prisma.BehaviorRatingUpdateManyWithoutLessonNestedInput
+  cleanups?: Prisma.CleanupAssignmentUpdateManyWithoutLessonNestedInput
+  participants?: Prisma.LessonParticipantUpdateManyWithoutLessonNestedInput
+  complaints?: Prisma.StudentComplaintUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonUncheckedUpdateWithoutMakerQuizzesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLessonStatusFieldUpdateOperationsInput | $Enums.LessonStatus
+  openSlot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presenceCodeHash?: Prisma.StringFieldUpdateOperationsInput | string
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutLessonNestedInput
+  xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutLessonNestedInput
+  behaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutLessonNestedInput
+  cleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutLessonNestedInput
+  participants?: Prisma.LessonParticipantUncheckedUpdateManyWithoutLessonNestedInput
+  complaints?: Prisma.StudentComplaintUncheckedUpdateManyWithoutLessonNestedInput
+}
+
 export type LessonCreateWithoutParticipantsInput = {
   id?: string
   title: string
@@ -652,6 +759,7 @@ export type LessonCreateWithoutParticipantsInput = {
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutLessonInput
   behaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintCreateNestedManyWithoutLessonInput
 }
 
@@ -668,6 +776,7 @@ export type LessonUncheckedCreateWithoutParticipantsInput = {
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutLessonInput
   behaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutLessonInput
 }
 
@@ -700,6 +809,7 @@ export type LessonUpdateWithoutParticipantsInput = {
   xpEntries?: Prisma.XpEntryUpdateManyWithoutLessonNestedInput
   behaviors?: Prisma.BehaviorRatingUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUpdateManyWithoutLessonNestedInput
 }
 
@@ -716,6 +826,7 @@ export type LessonUncheckedUpdateWithoutParticipantsInput = {
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutLessonNestedInput
   behaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUncheckedUpdateManyWithoutLessonNestedInput
 }
 
@@ -732,6 +843,7 @@ export type LessonCreateWithoutAttendancesInput = {
   behaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintCreateNestedManyWithoutLessonInput
 }
 
@@ -748,6 +860,7 @@ export type LessonUncheckedCreateWithoutAttendancesInput = {
   behaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantUncheckedCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutLessonInput
 }
 
@@ -780,6 +893,7 @@ export type LessonUpdateWithoutAttendancesInput = {
   behaviors?: Prisma.BehaviorRatingUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUpdateManyWithoutLessonNestedInput
 }
 
@@ -796,6 +910,7 @@ export type LessonUncheckedUpdateWithoutAttendancesInput = {
   behaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUncheckedUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUncheckedUpdateManyWithoutLessonNestedInput
 }
 
@@ -813,6 +928,7 @@ export type LessonCreateWithoutComplaintsInput = {
   behaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutComplaintsInput = {
@@ -829,6 +945,7 @@ export type LessonUncheckedCreateWithoutComplaintsInput = {
   behaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantUncheckedCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutComplaintsInput = {
@@ -861,6 +978,7 @@ export type LessonUpdateWithoutComplaintsInput = {
   behaviors?: Prisma.BehaviorRatingUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutComplaintsInput = {
@@ -877,6 +995,7 @@ export type LessonUncheckedUpdateWithoutComplaintsInput = {
   behaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUncheckedUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateWithoutXpEntriesInput = {
@@ -892,6 +1011,7 @@ export type LessonCreateWithoutXpEntriesInput = {
   behaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintCreateNestedManyWithoutLessonInput
 }
 
@@ -908,6 +1028,7 @@ export type LessonUncheckedCreateWithoutXpEntriesInput = {
   behaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantUncheckedCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutLessonInput
 }
 
@@ -940,6 +1061,7 @@ export type LessonUpdateWithoutXpEntriesInput = {
   behaviors?: Prisma.BehaviorRatingUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUpdateManyWithoutLessonNestedInput
 }
 
@@ -956,6 +1078,7 @@ export type LessonUncheckedUpdateWithoutXpEntriesInput = {
   behaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUncheckedUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUncheckedUpdateManyWithoutLessonNestedInput
 }
 
@@ -972,6 +1095,7 @@ export type LessonCreateWithoutBehaviorsInput = {
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintCreateNestedManyWithoutLessonInput
 }
 
@@ -988,6 +1112,7 @@ export type LessonUncheckedCreateWithoutBehaviorsInput = {
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutLessonInput
   cleanups?: Prisma.CleanupAssignmentUncheckedCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantUncheckedCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutLessonInput
 }
 
@@ -1020,6 +1145,7 @@ export type LessonUpdateWithoutBehaviorsInput = {
   xpEntries?: Prisma.XpEntryUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUpdateManyWithoutLessonNestedInput
 }
 
@@ -1036,6 +1162,7 @@ export type LessonUncheckedUpdateWithoutBehaviorsInput = {
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUncheckedUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUncheckedUpdateManyWithoutLessonNestedInput
 }
 
@@ -1052,6 +1179,7 @@ export type LessonCreateWithoutCleanupsInput = {
   xpEntries?: Prisma.XpEntryCreateNestedManyWithoutLessonInput
   behaviors?: Prisma.BehaviorRatingCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintCreateNestedManyWithoutLessonInput
 }
 
@@ -1068,6 +1196,7 @@ export type LessonUncheckedCreateWithoutCleanupsInput = {
   xpEntries?: Prisma.XpEntryUncheckedCreateNestedManyWithoutLessonInput
   behaviors?: Prisma.BehaviorRatingUncheckedCreateNestedManyWithoutLessonInput
   participants?: Prisma.LessonParticipantUncheckedCreateNestedManyWithoutLessonInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedCreateNestedManyWithoutLessonInput
   complaints?: Prisma.StudentComplaintUncheckedCreateNestedManyWithoutLessonInput
 }
 
@@ -1100,6 +1229,7 @@ export type LessonUpdateWithoutCleanupsInput = {
   xpEntries?: Prisma.XpEntryUpdateManyWithoutLessonNestedInput
   behaviors?: Prisma.BehaviorRatingUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUpdateManyWithoutLessonNestedInput
 }
 
@@ -1116,6 +1246,7 @@ export type LessonUncheckedUpdateWithoutCleanupsInput = {
   xpEntries?: Prisma.XpEntryUncheckedUpdateManyWithoutLessonNestedInput
   behaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUncheckedUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUncheckedUpdateManyWithoutLessonNestedInput
 }
 
@@ -1142,6 +1273,7 @@ export type LessonUpdateWithoutTeacherInput = {
   behaviors?: Prisma.BehaviorRatingUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUpdateManyWithoutLessonNestedInput
 }
 
@@ -1158,6 +1290,7 @@ export type LessonUncheckedUpdateWithoutTeacherInput = {
   behaviors?: Prisma.BehaviorRatingUncheckedUpdateManyWithoutLessonNestedInput
   cleanups?: Prisma.CleanupAssignmentUncheckedUpdateManyWithoutLessonNestedInput
   participants?: Prisma.LessonParticipantUncheckedUpdateManyWithoutLessonNestedInput
+  makerQuizzes?: Prisma.MakerQuizUncheckedUpdateManyWithoutLessonNestedInput
   complaints?: Prisma.StudentComplaintUncheckedUpdateManyWithoutLessonNestedInput
 }
 
@@ -1182,6 +1315,7 @@ export type LessonCountOutputType = {
   behaviors: number
   cleanups: number
   participants: number
+  makerQuizzes: number
   complaints: number
 }
 
@@ -1191,6 +1325,7 @@ export type LessonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   behaviors?: boolean | LessonCountOutputTypeCountBehaviorsArgs
   cleanups?: boolean | LessonCountOutputTypeCountCleanupsArgs
   participants?: boolean | LessonCountOutputTypeCountParticipantsArgs
+  makerQuizzes?: boolean | LessonCountOutputTypeCountMakerQuizzesArgs
   complaints?: boolean | LessonCountOutputTypeCountComplaintsArgs
 }
 
@@ -1242,6 +1377,13 @@ export type LessonCountOutputTypeCountParticipantsArgs<ExtArgs extends runtime.T
 /**
  * LessonCountOutputType without action
  */
+export type LessonCountOutputTypeCountMakerQuizzesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MakerQuizWhereInput
+}
+
+/**
+ * LessonCountOutputType without action
+ */
 export type LessonCountOutputTypeCountComplaintsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.StudentComplaintWhereInput
 }
@@ -1262,6 +1404,7 @@ export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   behaviors?: boolean | Prisma.Lesson$behaviorsArgs<ExtArgs>
   cleanups?: boolean | Prisma.Lesson$cleanupsArgs<ExtArgs>
   participants?: boolean | Prisma.Lesson$participantsArgs<ExtArgs>
+  makerQuizzes?: boolean | Prisma.Lesson$makerQuizzesArgs<ExtArgs>
   complaints?: boolean | Prisma.Lesson$complaintsArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
@@ -1309,6 +1452,7 @@ export type LessonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   behaviors?: boolean | Prisma.Lesson$behaviorsArgs<ExtArgs>
   cleanups?: boolean | Prisma.Lesson$cleanupsArgs<ExtArgs>
   participants?: boolean | Prisma.Lesson$participantsArgs<ExtArgs>
+  makerQuizzes?: boolean | Prisma.Lesson$makerQuizzesArgs<ExtArgs>
   complaints?: boolean | Prisma.Lesson$complaintsArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1328,6 +1472,7 @@ export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     behaviors: Prisma.$BehaviorRatingPayload<ExtArgs>[]
     cleanups: Prisma.$CleanupAssignmentPayload<ExtArgs>[]
     participants: Prisma.$LessonParticipantPayload<ExtArgs>[]
+    makerQuizzes: Prisma.$MakerQuizPayload<ExtArgs>[]
     complaints: Prisma.$StudentComplaintPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1739,6 +1884,7 @@ export interface Prisma__LessonClient<T, Null = never, ExtArgs extends runtime.T
   behaviors<T extends Prisma.Lesson$behaviorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$behaviorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BehaviorRatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cleanups<T extends Prisma.Lesson$cleanupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$cleanupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CleanupAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   participants<T extends Prisma.Lesson$participantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$participantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  makerQuizzes<T extends Prisma.Lesson$makerQuizzesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$makerQuizzesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MakerQuizPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   complaints<T extends Prisma.Lesson$complaintsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$complaintsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentComplaintPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2295,6 +2441,30 @@ export type Lesson$participantsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.LessonParticipantScalarFieldEnum | Prisma.LessonParticipantScalarFieldEnum[]
+}
+
+/**
+ * Lesson.makerQuizzes
+ */
+export type Lesson$makerQuizzesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MakerQuiz
+   */
+  select?: Prisma.MakerQuizSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MakerQuiz
+   */
+  omit?: Prisma.MakerQuizOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MakerQuizInclude<ExtArgs> | null
+  where?: Prisma.MakerQuizWhereInput
+  orderBy?: Prisma.MakerQuizOrderByWithRelationInput | Prisma.MakerQuizOrderByWithRelationInput[]
+  cursor?: Prisma.MakerQuizWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MakerQuizScalarFieldEnum | Prisma.MakerQuizScalarFieldEnum[]
 }
 
 /**
