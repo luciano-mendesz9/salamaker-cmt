@@ -9,6 +9,8 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
+export type * from './models/SecretSantaDraw'
+export type * from './models/SecretSantaEntry'
 export type * from './models/ProfileAvatarPurchase'
 export type * from './models/StudentThemePurchase'
 export type * from './models/DevCoinEntry'

@@ -52,6 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  SecretSantaDraw: 'SecretSantaDraw',
+  SecretSantaEntry: 'SecretSantaEntry',
   ProfileAvatarPurchase: 'ProfileAvatarPurchase',
   StudentThemePurchase: 'StudentThemePurchase',
   DevCoinEntry: 'DevCoinEntry',
@@ -171,6 +173,30 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const SecretSantaDrawScalarFieldEnum = {
+  id: 'id',
+  teacherId: 'teacherId',
+  status: 'status',
+  generation: 'generation',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  publishedAt: 'publishedAt'
+} as const
+
+export type SecretSantaDrawScalarFieldEnum = (typeof SecretSantaDrawScalarFieldEnum)[keyof typeof SecretSantaDrawScalarFieldEnum]
+
+
+export const SecretSantaEntryScalarFieldEnum = {
+  id: 'id',
+  drawId: 'drawId',
+  giverId: 'giverId',
+  recipientId: 'recipientId',
+  code: 'code'
+} as const
+
+export type SecretSantaEntryScalarFieldEnum = (typeof SecretSantaEntryScalarFieldEnum)[keyof typeof SecretSantaEntryScalarFieldEnum]
 
 
 export const ProfileAvatarPurchaseScalarFieldEnum = {

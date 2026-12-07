@@ -10,6 +10,7 @@ import {
   Boxes,
   ExternalLink,
   Gamepad2,
+  Gift,
   Home,
   Trophy,
   UserRound,
@@ -35,6 +36,7 @@ type Props = {
 const navItems = [
   { href: "/aluno", label: "Visão geral", icon: Home, exact: true },
   { href: "/aluno/atividades", label: "Minhas atividades", icon: BookOpen },
+  { href: "/aluno/amigo-secreto", label: "Amigo secreto", icon: Gift },
   { href: "/aluno/album", label: "Álbum e carteira", icon: WalletCards },
   { href: "/aluno/minigames", label: "Minigames", icon: Gamepad2 },
   { href: "/ranking", label: "Ranking", icon: Trophy },
@@ -45,6 +47,7 @@ const navItems = [
 const titles: Record<string, string> = {
   "/aluno": "Visão geral",
   "/aluno/atividades": "Minhas atividades",
+  "/aluno/amigo-secreto": "Amigo secreto",
   "/aluno/reclamacoes/ranking": "Ranking de reclamações",
   "/aluno/album": "Álbum de Figurinhas",
   "/aluno/investimentos": "Carteira de investimentos",

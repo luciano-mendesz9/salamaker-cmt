@@ -63,6 +63,8 @@ enum XpSource {
 }
 
 enum AuditEvent {
+  SECRET_SANTA_DRAWN
+  SECRET_SANTA_PUBLISHED
   STUDENT_COMPLAINT_CREATED
   STUDENT_COMPLAINT_REVOKED
   USER_CREATED
@@ -442,6 +444,9 @@ model User {
   accessCode                   String                             @unique
   makerQuizEntries             MakerQuizMember[]
   authoredMakerQuizzes         MakerQuiz[]
+  secretSantaDraws             SecretSantaDraw[]  @relation("SecretSantaTeacher")
+  secretSantaGiftsGiven        SecretSantaEntry[] @relation("SecretSantaGiver")
+  secretSantaGiftsReceived     SecretSantaEntry[] @relation("SecretSantaRecipient")
   originSchoolClass            SchoolClass?
   status                       UserStatus                         @default(ACTIVE)
   role                         Role
@@ -533,6 +538,34 @@ model User {
 
   @@index([role, status, xp])
   @@index([originSchoolClass, status])
+}
+
+model SecretSantaDraw {
+  id          String             @id @default(uuid()) @db.Uuid
+  teacherId   String             @unique @db.Uuid
+  status      String             @default("DRAFT")
+  generation  Int                @default(1)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  publishedAt DateTime?
+  teacher     User               @relation("SecretSantaTeacher", fields: [teacherId], references: [id])
+  entries     SecretSantaEntry[]
+}
+
+model SecretSantaEntry {
+  id          String          @id @default(uuid()) @db.Uuid
+  drawId      String          @db.Uuid
+  giverId     String          @db.Uuid
+  recipientId String          @db.Uuid
+  code        String          @db.VarChar(4)
+  draw        SecretSantaDraw @relation(fields: [drawId], references: [id], onDelete: Cascade)
+  giver       User            @relation("SecretSantaGiver", fields: [giverId], references: [id])
+  recipient   User            @relation("SecretSantaRecipient", fields: [recipientId], references: [id])
+
+  @@unique([drawId, giverId])
+  @@unique([drawId, recipientId])
+  @@unique([drawId, code])
+  @@index([giverId])
 }
 
 model ProfileAvatarPurchase {

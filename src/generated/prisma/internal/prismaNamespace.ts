@@ -398,6 +398,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  SecretSantaDraw: 'SecretSantaDraw',
+  SecretSantaEntry: 'SecretSantaEntry',
   ProfileAvatarPurchase: 'ProfileAvatarPurchase',
   StudentThemePurchase: 'StudentThemePurchase',
   DevCoinEntry: 'DevCoinEntry',
@@ -492,7 +494,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "profileAvatarPurchase" | "studentThemePurchase" | "devCoinEntry" | "devCoinTransfer" | "stickerCollection" | "sticker" | "stickerCopy" | "stickerPackPurchase" | "stickerListing" | "stickerTrade" | "stickerDonation" | "teacherCollectionPurchaseRequest" | "teacherCollectionOffer" | "teacherCollectionOfferCopy" | "teacherCollectionPurchase" | "patentLevel" | "studentPatentProgress" | "patentRewardClaim" | "devCoinTreasury" | "stickerMarketSetting" | "devCoinTreasuryEntry" | "investmentFund" | "investmentPosition" | "investmentTransaction" | "investmentReserveEntry" | "accessCodeSequence" | "lesson" | "makerQuiz" | "makerQuizQuestion" | "makerQuizTeam" | "makerQuizMember" | "makerQuizAnswer" | "lessonParticipant" | "attendance" | "studentComplaint" | "complaintCycle" | "xpEntry" | "xpGrantCode" | "xpGrantRedemption" | "behaviorRating" | "cleanupAssignment" | "appSetting" | "brexSetting" | "brexChat" | "brexMessage" | "brexRun" | "brexTokenAccount" | "activity" | "notification" | "notificationReceipt" | "activityRecipient" | "activityQuestion" | "activityOption" | "activitySubmission" | "activityAnswer" | "activityAnswerOption" | "activityTeam" | "activityTeamMember" | "activityAward" | "auditLog" | "rateLimitBucket" | "pongRoom" | "pongPlayer" | "pongJoinRequest" | "pongPoint" | "ticTacToeRoom" | "ticTacToeRound" | "ticTacToeSoloGame" | "ticTacToeSoloAction" | "battleshipRoom" | "battleshipBoard" | "battleshipShot" | "sudokuGame" | "sudokuAction" | "ludoRoom" | "ludoPlayer" | "ludoMove" | "ludoInvitation" | "ludoInvitationBlock"
+    modelProps: "user" | "secretSantaDraw" | "secretSantaEntry" | "profileAvatarPurchase" | "studentThemePurchase" | "devCoinEntry" | "devCoinTransfer" | "stickerCollection" | "sticker" | "stickerCopy" | "stickerPackPurchase" | "stickerListing" | "stickerTrade" | "stickerDonation" | "teacherCollectionPurchaseRequest" | "teacherCollectionOffer" | "teacherCollectionOfferCopy" | "teacherCollectionPurchase" | "patentLevel" | "studentPatentProgress" | "patentRewardClaim" | "devCoinTreasury" | "stickerMarketSetting" | "devCoinTreasuryEntry" | "investmentFund" | "investmentPosition" | "investmentTransaction" | "investmentReserveEntry" | "accessCodeSequence" | "lesson" | "makerQuiz" | "makerQuizQuestion" | "makerQuizTeam" | "makerQuizMember" | "makerQuizAnswer" | "lessonParticipant" | "attendance" | "studentComplaint" | "complaintCycle" | "xpEntry" | "xpGrantCode" | "xpGrantRedemption" | "behaviorRating" | "cleanupAssignment" | "appSetting" | "brexSetting" | "brexChat" | "brexMessage" | "brexRun" | "brexTokenAccount" | "activity" | "notification" | "notificationReceipt" | "activityRecipient" | "activityQuestion" | "activityOption" | "activitySubmission" | "activityAnswer" | "activityAnswerOption" | "activityTeam" | "activityTeamMember" | "activityAward" | "auditLog" | "rateLimitBucket" | "pongRoom" | "pongPlayer" | "pongJoinRequest" | "pongPoint" | "ticTacToeRoom" | "ticTacToeRound" | "ticTacToeSoloGame" | "ticTacToeSoloAction" | "battleshipRoom" | "battleshipBoard" | "battleshipShot" | "sudokuGame" | "sudokuAction" | "ludoRoom" | "ludoPlayer" | "ludoMove" | "ludoInvitation" | "ludoInvitationBlock"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -567,6 +569,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    SecretSantaDraw: {
+      payload: Prisma.$SecretSantaDrawPayload<ExtArgs>
+      fields: Prisma.SecretSantaDrawFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SecretSantaDrawFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaDrawPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SecretSantaDrawFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaDrawPayload>
+        }
+        findFirst: {
+          args: Prisma.SecretSantaDrawFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaDrawPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SecretSantaDrawFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaDrawPayload>
+        }
+        findMany: {
+          args: Prisma.SecretSantaDrawFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaDrawPayload>[]
+        }
+        create: {
+          args: Prisma.SecretSantaDrawCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaDrawPayload>
+        }
+        createMany: {
+          args: Prisma.SecretSantaDrawCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SecretSantaDrawCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaDrawPayload>[]
+        }
+        delete: {
+          args: Prisma.SecretSantaDrawDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaDrawPayload>
+        }
+        update: {
+          args: Prisma.SecretSantaDrawUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaDrawPayload>
+        }
+        deleteMany: {
+          args: Prisma.SecretSantaDrawDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SecretSantaDrawUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SecretSantaDrawUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaDrawPayload>[]
+        }
+        upsert: {
+          args: Prisma.SecretSantaDrawUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaDrawPayload>
+        }
+        aggregate: {
+          args: Prisma.SecretSantaDrawAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSecretSantaDraw>
+        }
+        groupBy: {
+          args: Prisma.SecretSantaDrawGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SecretSantaDrawGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SecretSantaDrawCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SecretSantaDrawCountAggregateOutputType> | number
+        }
+      }
+    }
+    SecretSantaEntry: {
+      payload: Prisma.$SecretSantaEntryPayload<ExtArgs>
+      fields: Prisma.SecretSantaEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SecretSantaEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SecretSantaEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.SecretSantaEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SecretSantaEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaEntryPayload>
+        }
+        findMany: {
+          args: Prisma.SecretSantaEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaEntryPayload>[]
+        }
+        create: {
+          args: Prisma.SecretSantaEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaEntryPayload>
+        }
+        createMany: {
+          args: Prisma.SecretSantaEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SecretSantaEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.SecretSantaEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaEntryPayload>
+        }
+        update: {
+          args: Prisma.SecretSantaEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.SecretSantaEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SecretSantaEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SecretSantaEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.SecretSantaEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecretSantaEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.SecretSantaEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSecretSantaEntry>
+        }
+        groupBy: {
+          args: Prisma.SecretSantaEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SecretSantaEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SecretSantaEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SecretSantaEntryCountAggregateOutputType> | number
         }
       }
     }
@@ -6479,6 +6629,30 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const SecretSantaDrawScalarFieldEnum = {
+  id: 'id',
+  teacherId: 'teacherId',
+  status: 'status',
+  generation: 'generation',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  publishedAt: 'publishedAt'
+} as const
+
+export type SecretSantaDrawScalarFieldEnum = (typeof SecretSantaDrawScalarFieldEnum)[keyof typeof SecretSantaDrawScalarFieldEnum]
+
+
+export const SecretSantaEntryScalarFieldEnum = {
+  id: 'id',
+  drawId: 'drawId',
+  giverId: 'giverId',
+  recipientId: 'recipientId',
+  code: 'code'
+} as const
+
+export type SecretSantaEntryScalarFieldEnum = (typeof SecretSantaEntryScalarFieldEnum)[keyof typeof SecretSantaEntryScalarFieldEnum]
+
+
 export const ProfileAvatarPurchaseScalarFieldEnum = {
   id: 'id',
   studentId: 'studentId',
@@ -8621,6 +8795,8 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  secretSantaDraw?: Prisma.SecretSantaDrawOmit
+  secretSantaEntry?: Prisma.SecretSantaEntryOmit
   profileAvatarPurchase?: Prisma.ProfileAvatarPurchaseOmit
   studentThemePurchase?: Prisma.StudentThemePurchaseOmit
   devCoinEntry?: Prisma.DevCoinEntryOmit

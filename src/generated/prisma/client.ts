@@ -47,6 +47,16 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model SecretSantaDraw
+ *
+ */
+export type SecretSantaDraw = Prisma.SecretSantaDrawModel
+/**
+ * Model SecretSantaEntry
+ *
+ */
+export type SecretSantaEntry = Prisma.SecretSantaEntryModel
+/**
  * Model ProfileAvatarPurchase
  * 
  */
