@@ -26,3 +26,15 @@ test("novos códigos não reutilizam os anteriores", () => {
   const second = buildSecretSantaAssignments(participants, forbidden);
   assert.ok(second.every(entry => !forbidden.has(entry.code)));
 });
+
+test("refazer sem trocar códigos preserva os alunos existentes e cria código para novo aluno", () => {
+  const first = buildSecretSantaAssignments(["teacher", "a", "b"]);
+  const previousCodes = new Map(first.map(entry => [entry.giverId, entry.code]));
+  const second = buildSecretSantaAssignments(["teacher", "a", "c"], new Set(previousCodes.values()), previousCodes);
+  assert.equal(second.find(entry => entry.giverId === "a")?.code, previousCodes.get("a"));
+  assert.equal(second.find(entry => entry.giverId === "teacher")?.code, previousCodes.get("teacher"));
+  assert.ok(second.find(entry => entry.giverId === "c")?.code);
+  assert.ok(!new Set(previousCodes.values()).has(second.find(entry => entry.giverId === "c")!.code));
+  assert.equal(new Set(second.map(entry => entry.code)).size, second.length);
+  assert.deepEqual(new Set(second.map(entry => entry.recipientId)), new Set(["teacher", "a", "c"]));
+});

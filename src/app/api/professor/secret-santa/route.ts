@@ -6,7 +6,7 @@ import { assertSameOrigin, consumeRateLimit } from "@/lib/request-security";
 import { buildSecretSantaAssignments } from "@/lib/secret-santa";
 
 const actionSchema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("DRAW"), studentIds: z.array(z.uuid()).min(2).max(499), expectedGeneration: z.number().int().positive().nullable() }),
+  z.object({ action: z.literal("DRAW"), studentIds: z.array(z.uuid()).min(2).max(499), expectedGeneration: z.number().int().positive().nullable(), changeCodes: z.boolean() }),
   z.object({ action: z.literal("PUBLISH"), expectedGeneration: z.number().int().positive() }),
 ]);
 
@@ -49,14 +49,18 @@ export async function POST(request: Request) {
 
       const participants = await tx.user.findMany({ where: { id: { in: body.studentIds }, role: "STUDENT", status: "ACTIVE" }, select: { id: true } });
       if (participants.length !== body.studentIds.length) throw new Error("INVALID_SECRET_SANTA_PARTICIPANTS");
-      const previousCodes = current ? await tx.secretSantaEntry.findMany({ where: { drawId: current.id }, select: { code: true } }) : [];
-      const entries = buildSecretSantaAssignments([teacher.id, ...body.studentIds], new Set(previousCodes.map(entry => entry.code)));
+      const previousEntries = current ? await tx.secretSantaEntry.findMany({ where: { drawId: current.id }, select: { giverId: true, code: true } }) : [];
+      const entries = buildSecretSantaAssignments(
+        [teacher.id, ...body.studentIds],
+        new Set(previousEntries.map(entry => entry.code)),
+        body.changeCodes ? new Map() : new Map(previousEntries.map(entry => [entry.giverId, entry.code])),
+      );
       const draw = current
         ? await tx.secretSantaDraw.update({ where: { id: current.id }, data: { generation: { increment: 1 }, status: "DRAFT", publishedAt: null }, select: { id: true, generation: true } })
         : await tx.secretSantaDraw.create({ data: { teacherId: teacher.id }, select: { id: true, generation: true } });
       if (current) await tx.secretSantaEntry.deleteMany({ where: { drawId: draw.id } });
       await tx.secretSantaEntry.createMany({ data: entries.map(entry => ({ drawId: draw.id, ...entry })) });
-      await tx.auditLog.create({ data: { actorId: teacher.id, event: "SECRET_SANTA_DRAWN", details: { generation: draw.generation, studentCount: body.studentIds.length } } });
+      await tx.auditLog.create({ data: { actorId: teacher.id, event: "SECRET_SANTA_DRAWN", details: { generation: draw.generation, studentCount: body.studentIds.length, changeCodes: body.changeCodes } } });
       return { generation: draw.generation };
     }, { isolationLevel: "Serializable" });
 
